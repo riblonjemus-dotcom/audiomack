@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<meta name="description" content="OUDIO MACK — premium music platform powered by Deezer. Search, stream and discover millions of tracks." />
+<meta name="description" content="MELOX — premium music platform powered by Deezer. Search, stream and discover millions of tracks." />
 <meta name="theme-color" content="#05070F" />
-<title>OUDIO MACK — Music For A Better Mood</title>
+<title>MELOX — Music For A Better Mood</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1479,9 +1479,9 @@ section[id]{ scroll-margin-top:86px; }
 <header class="nav" id="nav">
   <div class="container nav__inner">
 
-    <a class="brand" href="#home">
+    <a class="brand" href="#home" aria-label="MELOX home">
       <span class="brand__mark">▶</span>
-      <span class="brand__text">OUDIO <em>MACK</em></span>
+      <span class="brand__text">MELO<em>X</em></span>
     </a>
 
     <nav class="nav__links" id="navLinks">
@@ -1523,7 +1523,7 @@ section[id]{ scroll-margin-top:86px; }
       <p class="tagline" id="heroTagline">Music for a better mood</p>
 
       <p class="hero__desc" id="heroDesc">
-        OUDIO MACK is a modern music home for artists, producers and listeners.
+        MELOX is a modern music home for artists, producers and listeners.
         Search millions of tracks, stream 30-second previews and experience
         music in a clean, beautiful space built for the way you listen.
       </p>
@@ -1711,7 +1711,7 @@ section[id]{ scroll-margin-top:86px; }
 
     <div class="section__head reveal">
       <span class="pill"><span class="dot"></span> Our Story</span>
-      <h2>About <span class="grad">OUDIO MACK</span></h2>
+      <h2>About <span class="grad">MELOX</span></h2>
       <p>A modern home for music — built by artists, for artists.</p>
     </div>
 
@@ -1719,14 +1719,14 @@ section[id]{ scroll-margin-top:86px; }
 
       <div class="about__story glass" id="aboutStory">
         <p>
-          <strong>OUDIO MACK</strong> was founded with one simple idea: music deserves a
+          <strong>MELOX</strong> was founded with one simple idea: music deserves a
           platform that respects both the creator and the listener. We pair beautiful
           design with a smooth listening experience so you can focus on what matters —
           the sound.
         </p>
         <p>
           From independent producers to established labels, thousands of artists use
-          OUDIO MACK to share tracks and connect with a global audience. Our promise is
+          MELOX to share tracks and connect with a global audience. Our promise is
           simple: <strong>great music, beautifully presented</strong>.
         </p>
         <p>
@@ -1740,7 +1740,7 @@ section[id]{ scroll-margin-top:86px; }
         <h3 id="ceoName">INNOCENT</h3>
         <span class="ceo-card__role" id="ceoRole">Founder &amp; CEO</span>
         <p class="ceo-card__quote" id="ceoQuote">
-          “Great music deserves a great stage. OUDIO MACK is that stage.”
+          “Great music deserves a great stage. MELOX is that stage.”
         </p>
       </div>
 
@@ -1802,7 +1802,7 @@ section[id]{ scroll-margin-top:86px; }
 
     <div class="section__head reveal">
       <span class="pill"><span class="dot"></span> Admin</span>
-      <h2>Music <span class="grad">Dashboard</span></h2>
+      <h2>MELOX <span class="grad">Dashboard</span></h2>
       <p>Track your listening history, manage favourites, categories, media and website content.</p>
     </div>
 
@@ -2032,7 +2032,7 @@ section[id]{ scroll-margin-top:86px; }
                 </div>
 
                 <div class="field form-grid__full">
-                  <label for="cAbout">About story (separate paragraphs with a blank line)</label>
+                  <label for="cAbout">About story (separate paragraphs with a blank line — use **bold** for emphasis)</label>
                   <textarea id="cAbout" rows="5"></textarea>
                 </div>
 
@@ -2077,9 +2077,9 @@ section[id]{ scroll-margin-top:86px; }
     <div class="footer__grid">
 
       <div class="footer__about">
-        <a class="brand" href="#home">
+        <a class="brand" href="#home" aria-label="MELOX home">
           <span class="brand__mark">▶</span>
-          <span class="brand__text">OUDIO <em>MACK</em></span>
+          <span class="brand__text">MELO<em>X</em></span>
         </a>
         <p>A premium music platform for artists and listeners. Stream, discover and enjoy — powered by Deezer.</p>
       </div>
@@ -2107,7 +2107,7 @@ section[id]{ scroll-margin-top:86px; }
     </div>
 
     <div class="footer__bottom">
-      <span>© <span id="year"></span> OUDIO MACK. All rights reserved.</span>
+      <span>© <span id="year"></span> MELOX. All rights reserved.</span>
       <span class="footer__api">Music data by <b>Deezer API</b> · CEO: <em id="footerCeo">INNOCENT</em></span>
     </div>
 
@@ -2218,7 +2218,7 @@ section[id]{ scroll-margin-top:86px; }
 
 <script>
 /* ============================================================
-   OUDIO MACK — APP SCRIPT
+   MELOX — APP SCRIPT
    Deezer API integration via JSONP (no backend required)
    ============================================================ */
 
@@ -2236,6 +2236,17 @@ const formatTime = (sec) => {
 };
 const formatPlays = (n) => Number(n || 0).toLocaleString();
 
+function timeAgo(ts){
+  const diff = Date.now() - Number(ts || 0);
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + 'm ago';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + 'h ago';
+  const days = Math.floor(hrs / 24);
+  return days + 'd ago';
+}
+
 function debounce(fn, ms){
   let t;
   return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
@@ -2248,13 +2259,13 @@ const uid = () => 'id' + (uidCounter++) + '-' + Date.now().toString(36);
 
 /* ---------- 2. STORAGE ---------- */
 const STORE = {
-  history:   'oudio_history_v1',
-  favorites: 'oudio_favorites_v1',
-  searches:  'oudio_searches_v1',
-  volume:    'oudio_volume_v1',
-  content:   'oudio_content_v1',
-  categories:'oudio_categories_v1',
-  media:     'oudio_media_v1'
+  history:   'melox_history_v1',
+  favorites: 'melox_favorites_v1',
+  searches:  'melox_searches_v1',
+  volume:    'melox_volume_v1',
+  content:   'melox_content_v1',
+  categories:'melox_categories_v1',
+  media:     'melox_media_v1'
 };
 
 function loadJSON(key, fallback){
@@ -2343,51 +2354,110 @@ function normalizeTrack(t){
   };
 }
 
-/* ---------- 4. STATE ---------- */
-let displayedTracks = [];    // normalised tracks currently shown in the gallery
-let queue = [];              // playback order (copy of displayedTracks at play time)
+/* ---------- 4. CONTENT DEFAULTS ---------- */
+const DEFAULT_CONTENT = {
+  title1: 'Feel the beat.',
+  title2: 'Own the sound.',
+  tagline: 'Music for a better mood',
+  desc: 'MELOX is a modern music home for artists, producers and listeners. Search millions of tracks, stream 30-second previews and experience music in a clean, beautiful space built for the way you listen.',
+  stat1Val: '90M+',
+  stat1Label: 'TRACKS ON DEEZER',
+  stat2Val: '30s',
+  stat2Label: 'INSTANT PREVIEWS',
+  stat3Val: '4.9★',
+  stat3Label: 'USER RATING',
+  about: '**MELOX** was founded with one simple idea: music deserves a platform that respects both the creator and the listener. We pair beautiful design with a smooth listening experience so you can focus on what matters — the sound.\n\nFrom independent producers to established labels, thousands of artists use MELOX to share tracks and connect with a global audience. Our promise is simple: **great music, beautifully presented**.\n\nWe are proud to be a **creator-first platform** — transparent, fair and always evolving.',
+  ceoName: 'INNOCENT',
+  ceoRole: 'Founder & CEO',
+  ceoQuote: '“Great music deserves a great stage. MELOX is that stage.”'
+};
+
+const DEFAULT_CATEGORIES = [
+  { id: 'cat-pop',        name: 'Pop',        color: '#4D7CFF' },
+  { id: 'cat-hiphop',     name: 'Hip-Hop',    color: '#FF2A45' },
+  { id: 'cat-rock',       name: 'Rock',       color: '#7A9BFF' },
+  { id: 'cat-jazz',       name: 'Jazz',       color: '#38D39F' },
+  { id: 'cat-electronic', name: 'Electronic', color: '#B07CFF' }
+];
+
+const SWATCHES = ['#4D7CFF','#7A9BFF','#FF2A45','#C4122F','#38D39F','#B07CFF','#FFB020','#EEF1FA'];
+
+const MOOD_QUERIES = {
+  chill:  'chill relax acoustic',
+  energy: 'workout energy dance',
+  focus:  'focus study instrumental',
+  night:  'night drive late night'
+};
+
+const MOOD_LABELS = {
+  chill:  { title: 'Chill',  sub: 'Relax & unwind — soft tracks from Deezer.' },
+  energy: { title: 'Energy', sub: 'Workout & dance — high-tempo tracks from Deezer.' },
+  focus:  { title: 'Focus',  sub: 'Study & work — instrumental tracks from Deezer.' },
+  night:  { title: 'Night',  sub: 'After dark — late-night tracks from Deezer.' }
+};
+
+/* ---------- 5. STATE ---------- */
+let displayedTracks = [];
+let queue = [];
 let queueIndex = 0;
 let currentTrack = null;
 let isPlaying = false;
 let shuffle = false;
-let repeat = 'off';          // 'off' | 'all' | 'one'
-let activeFilter = 'chart';  // 'chart' | 'search' | 'mood' | 'favorites' | 'category'
+let repeat = 'off';           // 'off' | 'all' | 'one'
+let activeFilter = 'chart';   // 'chart' | 'search' | 'mood' | 'favorites' | 'category'
 let activeMood = null;
 let activeCategory = null;
 let searchQuery = '';
 let history = loadJSON(STORE.history, []);
 let favorites = loadJSON(STORE.favorites, []);
 let recentSearches = loadJSON(STORE.searches, []);
-let volume = parseFloat(loadJSON(STORE.volume, 0.7)) || 0.7;
+let volume = parseFloat(loadJSON(STORE.volume, 0.7));
+if (isNaN(volume)) volume = 0.7;
 let searchToken = 0;
 
-/* ---------- 5. DOM SHORTCUTS ---------- */
-const musicGrid = $('musicGrid');
-const moodsGrid = $('moodsGrid');
-const searchChips = $('searchChips');
-const searchInput = $('searchInput');
-const searchForm = $('searchForm');
-const searchClear = $('searchClear');
-const searchSuggestions = $('searchSuggestions');
+let categories = loadJSON(STORE.categories, null);
+if (!Array.isArray(categories) || !categories.length) categories = DEFAULT_CATEGORIES.slice();
 
-/* ---------- 6. AUDIO PLAYER ---------- */
+let mediaFiles = loadJSON(STORE.media, []);
+if (!Array.isArray(mediaFiles)) mediaFiles = [];
+
+let contentData = Object.assign({}, DEFAULT_CONTENT, loadJSON(STORE.content, {}));
+
+/* ---------- 6. DOM SHORTCUTS ---------- */
+const musicGrid        = $('musicGrid');
+const moodsGrid        = $('moodsGrid');
+const searchChips      = $('searchChips');
+const searchInput      = $('searchInput');
+const searchForm       = $('searchForm');
+const searchClear      = $('searchClear');
+const searchSuggestions= $('searchSuggestions');
+const musicTitle       = $('musicTitle');
+const musicSubtitle    = $('musicSubtitle');
+
+/* ---------- 7. AUDIO PLAYER ---------- */
 const audio = new Audio();
 audio.preload = 'metadata';
 audio.volume = volume;
 
-const playBtn = $('playBtn');
-const prevBtn = $('prevBtn');
-const nextBtn = $('nextBtn');
-const shuffleBtn = $('shuffleBtn');
-const repeatBtn = $('repeatBtn');
-const likeBtn = $('likeBtn');
-const muteBtn = $('muteBtn');
-const progressBar = $('progressBar');
-const progressFill = $('progressFill');
-const currentTimeEl = $('currentTime');
-const totalTimeEl = $('totalTime');
-const volumeBar = $('volumeBar');
-const volumeFill = $('volumeFill');
+const playBtn        = $('playBtn');
+const prevBtn        = $('prevBtn');
+const nextBtn        = $('nextBtn');
+const shuffleBtn     = $('shuffleBtn');
+const repeatBtn      = $('repeatBtn');
+const likeBtn        = $('likeBtn');
+const muteBtn        = $('muteBtn');
+const progressBar    = $('progressBar');
+const progressFill   = $('progressFill');
+const currentTimeEl  = $('currentTime');
+const totalTimeEl    = $('totalTime');
+const volumeBar      = $('volumeBar');
+const volumeFill     = $('volumeFill');
+const playerCover    = $('playerCover');
+const playerTitle    = $('playerTitle');
+const playerArtist   = $('playerArtist');
+const miniNowCover   = $('miniNowCover');
+const miniNowTitle   = $('miniNowTitle');
+const miniNowArtist  = $('miniNowArtist');
 
 let isMuted = false;
 
@@ -2416,6 +2486,7 @@ audio.addEventListener('pause', () => {
   playBtn.textContent = '▶';
   playBtn.setAttribute('aria-label', 'Play');
   markActiveCard();
+  updateMiniNow();
 });
 
 audio.addEventListener('ended', () => {
@@ -2434,7 +2505,20 @@ audio.addEventListener('error', () => {
   }
 });
 
-/* ---------- 7. RENDER GALLERY ---------- */
+/* ---------- 8. TOASTS ---------- */
+function showToast(message, type = ''){
+  const wrap = $('toasts');
+  const el = document.createElement('div');
+  el.className = 'toast' + (type === 'ok' ? ' toast--ok' : type === 'warn' ? ' toast--warn' : '');
+  el.textContent = message;
+  wrap.appendChild(el);
+  setTimeout(() => {
+    el.classList.add('is-out');
+    setTimeout(() => el.remove(), 320);
+  }, 2600);
+}
+
+/* ---------- 9. RENDER GALLERY ---------- */
 function renderSkeletons(count = 8){
   musicGrid.innerHTML = '';
   for (let i = 0; i < count; i++) {
@@ -2556,7 +2640,7 @@ function markActiveCard(){
   });
 }
 
-/* ---------- 8. PLAYBACK ---------- */
+/* ---------- 10. PLAYBACK ---------- */
 function playTrackFromQueue(index){
   if (index < 0 || index >= queue.length) return;
   queueIndex = index;
@@ -2575,6 +2659,7 @@ function loadTrack(track, autoplay = true){
   audio.src = track.preview;
   audio.load();
   audio.volume = isMuted ? 0 : volume;
+  audio.muted = isMuted;
 
   updatePlayerUI(track);
   updateMiniNow();
@@ -2618,469 +2703,63 @@ function nextTrack(){
     return;
   }
 
-  if (queueIndex >= queue.length - 1) {
-    if (repeat === 'all') {
-      queueIndex = 0;
-      loadTrack(queue[queueIndex], true);
-    } else {
-      audio.pause();
-      audio.currentTime = 0;
-    }
-  } else {
+  if (queueIndex + 1 < queue.length) {
     queueIndex++;
     loadTrack(queue[queueIndex], true);
+  } else if (repeat === 'all') {
+    queueIndex = 0;
+    loadTrack(queue[queueIndex], true);
+  } else {
+    audio.pause();
+    audio.currentTime = 0;
   }
 }
 
 function prevTrack(){
   if (!queue.length) return;
-  if (audio.currentTime > 3 && currentTrack) {
+
+  if (audio.currentTime > 3) {
     audio.currentTime = 0;
     return;
   }
-  if (shuffle) {
-    let prev = queueIndex;
-    if (queue.length > 1) {
-      while (prev === queueIndex) prev = Math.floor(Math.random() * queue.length);
-    }
-    queueIndex = prev;
-  } else {
-    queueIndex = (queueIndex - 1 + queue.length) % queue.length;
+
+  if (queueIndex - 1 >= 0) {
+    queueIndex--;
+    loadTrack(queue[queueIndex], true);
+  } else if (repeat === 'all') {
+    queueIndex = queue.length - 1;
+    loadTrack(queue[queueIndex], true);
   }
-  loadTrack(queue[queueIndex], true);
 }
 
+/* ---------- 11. PLAYER UI ---------- */
 function updatePlayerUI(track){
-  const coverEl = $('playerCover');
-  if (coverEl) {
-    coverEl.innerHTML = `<img src="${escapeHTML(track.coverSmall)}" alt="" onerror="this.style.display='none'" />`;
-  }
-  $('playerTitle').textContent = track.title;
-  $('playerArtist').textContent = track.artist;
-  totalTimeEl.textContent = formatTime(track.duration);
-  currentTimeEl.textContent = '0:00';
-  progressFill.style.width = '0%';
+  playerTitle.textContent = track.title;
+  playerArtist.textContent = track.artist;
+  playerCover.innerHTML = `<img src="${escapeHTML(track.cover)}" alt="" onerror="this.style.display='none'" />`;
 }
 
 function updateMiniNow(){
-  const coverEl = $('miniNowCover');
-  const titleEl = $('miniNowTitle');
-  const artistEl = $('miniNowArtist');
-  if (!currentTrack) return;
-  if (coverEl) {
-    coverEl.innerHTML = `<img src="${escapeHTML(currentTrack.coverSmall)}" alt="" onerror="this.style.display='none'" />`;
+  if (!currentTrack){
+    miniNowTitle.textContent = 'Tap a track to play';
+    miniNowArtist.textContent = 'Deezer · 30s previews';
+    return;
   }
-  titleEl.textContent = currentTrack.title;
-  artistEl.textContent = currentTrack.artist + ' · ' + currentTrack.album;
+  miniNowTitle.textContent = currentTrack.title;
+  miniNowArtist.textContent = currentTrack.artist;
+  miniNowCover.innerHTML = `<img src="${escapeHTML(currentTrack.coverSmall)}" alt="" onerror="this.style.display='none'" />`;
 }
-
-/* Seek */
-progressBar.addEventListener('click', (e) => {
-  if (!audio.duration || isNaN(audio.duration)) return;
-  const rect = progressBar.getBoundingClientRect();
-  const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-  audio.currentTime = pct * audio.duration;
-});
-
-/* Volume */
-volumeBar.addEventListener('click', (e) => {
-  const rect = volumeBar.getBoundingClientRect();
-  const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-  setVolume(pct);
-});
-
-function setVolume(v){
-  volume = Math.min(1, Math.max(0, v));
-  isMuted = volume === 0;
-  audio.volume = isMuted ? 0 : volume;
-  volumeFill.style.width = (volume * 100) + '%';
-  updateMuteBtn();
-  saveJSON(STORE.volume, volume);
-}
-
-muteBtn.addEventListener('click', () => {
-  isMuted = !isMuted;
-  audio.volume = isMuted ? 0 : volume;
-  updateMuteBtn();
-});
-
-function updateMuteBtn(){
-  muteBtn.textContent = isMuted || volume === 0 ? '🔇' : '🔊';
-}
-
-/* Shuffle */
-shuffleBtn.addEventListener('click', () => {
-  shuffle = !shuffle;
-  shuffleBtn.classList.toggle('ctrl--active', shuffle);
-  showToast(shuffle ? 'Shuffle on' : 'Shuffle off');
-});
-
-/* Repeat */
-repeatBtn.addEventListener('click', () => {
-  repeat = repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off';
-  repeatBtn.classList.toggle('ctrl--active', repeat !== 'off');
-  repeatBtn.textContent = repeat === 'one' ? '🔂' : '🔁';
-  showToast('Repeat: ' + (repeat === 'one' ? 'One' : repeat === 'all' ? 'All' : 'Off'));
-});
-
-/* Like current */
-likeBtn.addEventListener('click', () => {
-  if (!currentTrack) return;
-  toggleFavorite(currentTrack);
-  updateLikeBtn();
-  markActiveCard();
-});
 
 function updateLikeBtn(){
-  if (!currentTrack) return;
-  const liked = trackIsFavorite(currentTrack);
-  likeBtn.textContent = liked ? '❤' : '🤍';
-  likeBtn.classList.toggle('ctrl--active', liked);
+  if (!currentTrack) { likeBtn.textContent = '🤍'; return; }
+  likeBtn.textContent = trackIsFavorite(currentTrack) ? '❤️' : '🤍';
 }
 
-/* ---------- 9. HISTORY & FAVORITES ---------- */
-function addToHistory(track){
-  history = history.filter(h => h.id !== track.id);
-  history.unshift({ ...track, playedAt: Date.now() });
-  history = history.slice(0, 60);
-  saveJSON(STORE.history, history);
-  updateDashboardStats();
-  renderHistoryTable();
-  renderOverviewTopTracks();
+function updateVolumeUI(){
+  volumeFill.style.width = Math.round((isMuted ? 0 : volume) * 100) + '%';
+  muteBtn.textContent = (isMuted || volume === 0) ? '🔇' : (volume < 0.45 ? '🔉' : '🔊');
 }
 
-function toggleFavorite(track){
-  const exists = trackIsFavorite(track);
-  if (exists) {
-    favorites = favorites.filter(f => f.id !== track.id);
-    showToast('Removed from favorites');
-  } else {
-    favorites = [{ ...track, likedAt: Date.now() }, ...favorites].slice(0, 200);
-    showToast('Added to favorites ❤');
-  }
-  saveJSON(STORE.favorites, favorites);
-  updateDashboardStats();
-}
-
-/* ---------- 10. SEARCH ---------- */
-let suggestionTimer = null;
-
-function showSuggestions(){
-  const items = [];
-  const q = searchQuery.trim().toLowerCase();
-
-  if (q.length === 0) {
-    if (recentSearches.length) {
-      items.push('<div class="suggestion-label">Recent searches</div>');
-      recentSearches.slice(0, 6).forEach(term => {
-        items.push(`
-          <div class="suggestion-item" data-suggestion="${escapeHTML(term)}">
-            <div class="suggestion-item__icon">🕒</div>
-            <div class="suggestion-item__meta"><b>${escapeHTML(term)}</b><span>Search again</span></div>
-          </div>`);
-      });
-    }
-  }
-
-  const trending = ['Afrobeat', 'Amapiano', 'Pop hits', 'Hip-Hop', 'R&B', 'Gospel'];
-  if (q.length === 0) {
-    items.push('<div class="suggestion-label">Trending</div>');
-    trending.forEach(term => {
-      items.push(`
-        <div class="suggestion-item" data-suggestion="${escapeHTML(term)}">
-          <div class="suggestion-item__icon">🔥</div>
-          <div class="suggestion-item__meta"><b>${escapeHTML(term)}</b><span>Trending search</span></div>
-        </div>`);
-    });
-  }
-
-  if (q.length >= 2) {
-    items.push('<div class="suggestion-label">Live suggestions</div>');
-    items.push(`
-      <div class="suggestion-item" data-suggestion="${escapeHTML(searchQuery)}">
-        <div class="suggestion-item__icon">🔍</div>
-        <div class="suggestion-item__meta"><b>Search "${escapeHTML(searchQuery)}"</b><span>See all results</span></div>
-      </div>`);
-
-    clearTimeout(suggestionTimer);
-    suggestionTimer = setTimeout(async () => {
-      try {
-        const data = await fetchSearch(searchQuery, 5);
-        const list = (data || []).map(normalizeTrack).filter(Boolean);
-        if (!list.length) return;
-        if (document.activeElement !== searchInput && !searchSuggestions.classList.contains('is-open')) return;
-
-        const html = list.map(t => `
-          <div class="suggestion-item" data-suggestion="${escapeHTML(t.title + ' ' + t.artist)}">
-            <img src="${escapeHTML(t.coverSmall)}" alt="" onerror="this.style.display='none'" />
-            <div class="suggestion-item__meta">
-              <b>${escapeHTML(t.title)}</b>
-              <span>${escapeHTML(t.artist)}</span>
-            </div>
-          </div>`).join('');
-
-        searchSuggestions.innerHTML = items.join('') + html;
-      } catch {}
-    }, 350);
-  }
-
-  searchSuggestions.innerHTML = items.join('');
-  searchSuggestions.classList.add('is-open');
-}
-
-searchSuggestions.addEventListener('click', (e) => {
-  const item = e.target.closest('.suggestion-item');
-  if (!item) return;
-  const term = item.dataset.suggestion;
-  if (term) {
-    searchInput.value = term;
-    searchQuery = term;
-    searchClear.classList.add('is-visible');
-    searchSuggestions.classList.remove('is-open');
-    doSearch(term);
-  }
-});
-
-searchInput.addEventListener('focus', () => showSuggestions());
-
-searchInput.addEventListener('input', () => {
-  searchQuery = searchInput.value;
-  searchClear.classList.toggle('is-visible', searchQuery.length > 0);
-  showSuggestions();
-});
-
-document.addEventListener('click', (e) => {
-  if (!e.target.closest('.search-wrap')) {
-    searchSuggestions.classList.remove('is-open');
-  }
-});
-
-searchClear.addEventListener('click', () => {
-  searchInput.value = '';
-  searchQuery = '';
-  searchClear.classList.remove('is-visible');
-  searchSuggestions.classList.remove('is-open');
-  loadChart();
-});
-
-searchForm.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const q = searchInput.value.trim();
-  if (!q) return;
-  searchSuggestions.classList.remove('is-open');
-  doSearch(q);
-});
-
-async function doSearch(query){
-  searchQuery = query;
-  activeFilter = 'search';
-  activeMood = null;
-  activeCategory = null;
-  updateMoodActive();
-  renderChips();
-
-  // Save recent search
-  recentSearches = [query, ...recentSearches.filter(s => s !== query)].slice(0, 10);
-  saveJSON(STORE.searches, recentSearches);
-
-  searchForm.classList.add('is-loading');
-  showSearchTitle(query);
-  renderSkeletons(8);
-
-  const token = ++searchToken;
-  try {
-    const raw = await fetchSearch(query, 50);
-    if (token !== searchToken) return;
-    const list = raw.map(normalizeTrack).filter(t => t && t.preview);
-    renderTracks(list);
-    if (!list.length) showToast('No results for "' + query + '"', 'warn');
-  } catch (err) {
-    if (token !== searchToken) return;
-    renderError(err.message || 'Search failed', () => doSearch(query));
-  } finally {
-    if (token === searchToken) searchForm.classList.remove('is-loading');
-  }
-}
-
-function showSearchTitle(query){
-  $('musicTitle').innerHTML = 'Search: <span class="grad">' + escapeHTML(query) + '</span>';
-  $('musicSubtitle').textContent = 'Results from Deezer for "' + query + '". Click any card to play a preview.';
-}
-
-function showChartTitle(){
-  $('musicTitle').innerHTML = 'Trending <span class="grad">Sounds</span>';
-  $('musicSubtitle').textContent = 'Top tracks right now on Deezer. Click any card to play the 30-second preview.';
-}
-
-/* ---------- 11. CHART ---------- */
-async function loadChart(){
-  activeFilter = 'chart';
-  activeMood = null;
-  activeCategory = null;
-  updateMoodActive();
-  renderChips();
-  showChartTitle();
-  renderSkeletons(8);
-
-  try {
-    const raw = await fetchChart(24);
-    const list = raw.map(normalizeTrack).filter(t => t && t.preview);
-    renderTracks(list);
-  } catch (err) {
-    renderError(err.message || 'Could not load chart', loadChart);
-  }
-}
-
-/* ---------- 12. CHIPS & MOODS ---------- */
-const DEFAULT_CATEGORIES = [
-  { id:'afrobeat', name:'Afrobeat', color:'#4D7CFF' },
-  { id:'amapiano', name:'Amapiano', color:'#8A6CFF' },
-  { id:'hiphop',  name:'Hip-Hop',  color:'#FF7A45' },
-  { id:'rnb',     name:'R&B',      color:'#38D39F' },
-  { id:'gospel',  name:'Gospel',   color:'#FFC14D' }
-];
-let CATEGORIES = loadJSON(STORE.categories, DEFAULT_CATEGORIES);
-
-function renderChips(){
-  const parts = [];
-
-  parts.push(`<button class="chip ${activeFilter === 'chart' ? 'is-active' : ''}" data-chip="chart" type="button">🔥 Trending</button>`);
-  parts.push(`<button class="chip ${activeFilter === 'favorites' ? 'is-active' : ''}" data-chip="favorites" type="button"><span class="chip__heart">❤</span> Favorites (${favorites.length})</button>`);
-
-  CATEGORIES.forEach(c => {
-    const active = activeFilter === 'category' && activeCategory === c.name;
-    parts.push(`<button class="chip ${active ? 'is-active' : ''}" data-chip="category" data-value="${escapeHTML(c.name)}" type="button">${escapeHTML(c.name)}</button>`);
-  });
-
-  searchChips.innerHTML = parts.join('');
-}
-
-searchChips.addEventListener('click', (e) => {
-  const chip = e.target.closest('.chip');
-  if (!chip) return;
-
-  const type = chip.dataset.chip;
-  if (type === 'chart') {
-    loadChart();
-    return;
-  }
-  if (type === 'favorites') {
-    showFavorites();
-    return;
-  }
-  if (type === 'category') {
-    const name = chip.dataset.value;
-    activeFilter = 'category';
-    activeCategory = name;
-    activeMood = null;
-    updateMoodActive();
-    renderChips();
-    doCategorySearch(name);
-  }
-});
-
-async function doCategorySearch(name){
-  searchForm.classList.add('is-loading');
-  $('musicTitle').innerHTML = '<span class="grad">' + escapeHTML(name) + '</span> Mix';
-  $('musicSubtitle').textContent = 'Tracks in the "' + name + '" category on Deezer.';
-  renderSkeletons(8);
-
-  const token = ++searchToken;
-  try {
-    const raw = await fetchSearch(name, 50);
-    if (token !== searchToken) return;
-    const list = raw.map(normalizeTrack).filter(t => t && t.preview);
-    renderTracks(list);
-  } catch (err) {
-    if (token !== searchToken) return;
-    renderError(err.message || 'Search failed', () => doCategorySearch(name));
-  } finally {
-    if (token === searchToken) searchForm.classList.remove('is-loading');
-  }
-}
-
-function showFavorites(){
-  activeFilter = 'favorites';
-  activeMood = null;
-  activeCategory = null;
-  updateMoodActive();
-  renderChips();
-
-  $('musicTitle').innerHTML = 'Your <span class="grad">Favorites</span>';
-  $('musicSubtitle').textContent = favorites.length
-    ? 'Tracks you have liked. Click any card to play.'
-    : 'No favorites yet — tap the heart on any track.';
-
-  if (!favorites.length) {
-    renderEmpty('No favorites yet', 'Tap the ♡ on any track to save it here.');
-    return;
-  }
-
-  renderTracks(favorites.map(f => ({ ...f })));
-  const gridTop = $('music').getBoundingClientRect().top + window.scrollY - 86;
-  window.scrollTo({ top: gridTop, behavior: 'smooth' });
-}
-
-/* Moods */
-const MOOD_QUERIES = {
-  chill: 'chillout chill vibes',
-  energy: 'dance party workout',
-  focus: 'study focus instrumental',
-  night: 'late night drive'
-};
-
-moodsGrid.addEventListener('click', (e) => {
-  const card = e.target.closest('.mood-card');
-  if (!card) return;
-
-  const mood = card.dataset.mood;
-  if (activeMood === mood) {
-    activeMood = null;
-    updateMoodActive();
-    loadChart();
-    return;
-  }
-
-  activeMood = mood;
-  activeFilter = 'mood';
-  activeCategory = null;
-  updateMoodActive();
-  renderChips();
-
-  doMoodSearch(mood);
-
-  const target = $('music');
-  if (target) {
-    const offset = target.getBoundingClientRect().top + window.scrollY - 86;
-    window.scrollTo({ top: offset, behavior: 'smooth' });
-  }
-});
-
-async function doMoodSearch(mood){
-  const query = MOOD_QUERIES[mood] || mood;
-  $('musicTitle').innerHTML = '<span class="grad">' + escapeHTML(mood.charAt(0).toUpperCase() + mood.slice(1)) + '</span> Vibes';
-  $('musicSubtitle').textContent = 'Matching tracks for "' + mood + '".';
-  renderSkeletons(8);
-
-  const token = ++searchToken;
-  try {
-    const raw = await fetchSearch(query, 40);
-    if (token !== searchToken) return;
-    const list = raw.map(normalizeTrack).filter(t => t && t.preview);
-    renderTracks(list);
-  } catch (err) {
-    if (token !== searchToken) return;
-    renderError(err.message || 'Search failed', () => doMoodSearch(mood));
-  }
-}
-
-function updateMoodActive(){
-  moodsGrid.querySelectorAll('.mood-card').forEach(card => {
-    card.classList.toggle('is-active', card.dataset.mood === activeMood);
-  });
-}
-
-/* ---------- 13. MEDIA SESSION API ---------- */
 function updateMediaSession(track){
   if (!('mediaSession' in navigator)) return;
   try {
@@ -3088,582 +2767,927 @@ function updateMediaSession(track){
       title: track.title,
       artist: track.artist,
       album: track.album,
-      artwork: [
-        { src: track.cover, sizes: '512x512', type: 'image/jpeg' },
-        { src: track.coverSmall, sizes: '128x128', type: 'image/jpeg' }
-      ]
+      artwork: [{ src: track.cover, sizes: '512x512', type: 'image/jpeg' }]
     });
-
-    navigator.mediaSession.setActionHandler('play', () => togglePlay());
-    navigator.mediaSession.setActionHandler('pause', () => togglePlay());
-    navigator.mediaSession.setActionHandler('previoustrack', () => prevTrack());
-    navigator.mediaSession.setActionHandler('nexttrack', () => nextTrack());
-    navigator.mediaSession.setActionHandler('seekto', (d) => {
-      if (d.seekTime != null) audio.currentTime = d.seekTime;
-    });
+    navigator.mediaSession.setActionHandler('play', () => audio.play());
+    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('previoustrack', prevTrack);
+    navigator.mediaSession.setActionHandler('nexttrack', nextTrack);
   } catch {}
 }
 
-/* ---------- 14. KEYBOARD SHORTCUTS ---------- */
-document.addEventListener('keydown', (e) => {
-  if (e.target.matches('input, textarea, select, [contenteditable]')) return;
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
-
-  switch (e.key) {
-    case ' ':
-      e.preventDefault();
-      togglePlay();
-      break;
-    case 'ArrowRight':
-      if (audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
-      break;
-    case 'ArrowLeft':
-      if (audio.duration) audio.currentTime = Math.max(0, audio.currentTime - 5);
-      break;
-    case 'ArrowUp':
-      e.preventDefault();
-      setVolume(volume + 0.1);
-      break;
-    case 'ArrowDown':
-      e.preventDefault();
-      setVolume(volume - 0.1);
-      break;
-    case 'm': case 'M':
-      isMuted = !isMuted;
-      audio.volume = isMuted ? 0 : volume;
-      updateMuteBtn();
-      break;
-    case 'n': case 'N':
-      nextTrack();
-      break;
-    case 'p': case 'P':
-      prevTrack();
-      break;
+/* ---------- 12. FAVORITES ---------- */
+function toggleFavorite(track){
+  const exists = trackIsFavorite(track);
+  if (exists) {
+    favorites = favorites.filter(f => f.id !== track.id);
+    showToast('Removed from favorites', '');
+  } else {
+    favorites.unshift(track);
+    showToast('Added to favorites ❤', 'ok');
   }
-});
+  saveJSON(STORE.favorites, favorites);
+  updateOverview();
+  updateLikeBtn();
 
-/* ---------- 15. PLAYER BUTTONS ---------- */
-playBtn.addEventListener('click', togglePlay);
-prevBtn.addEventListener('click', prevTrack);
-nextBtn.addEventListener('click', nextTrack);
-
-/* ---------- 16. DASHBOARD ---------- */
-const dashNav = $('dashNav');
-const dashTabs = document.querySelectorAll('.dash-panel');
-
-dashNav.addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-tab]');
-  if (!btn) return;
-  const tab = btn.dataset.tab;
-
-  dashNav.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === btn));
-  dashTabs.forEach(p => p.classList.toggle('is-active', p.id === 'tab-' + tab));
-});
-
-function updateDashboardStats(){
-  $('ovHistory').textContent = history.length;
-  $('ovFavorites').textContent = favorites.length;
-  $('ovCategories').textContent = CATEGORIES.length;
-  $('ovMedia').textContent = MEDIA.length;
+  if (activeFilter === 'favorites') loadFavorites();
 }
 
-function renderOverviewTopTracks(){
-  const el = $('ovTopTracks');
-  if (!el) return;
-  const top = history.slice(0, 5);
-  if (!top.length) {
-    el.innerHTML = '<li style="color:var(--muted-2);font-size:.86rem;padding:14px 0;">No tracks played yet.</li>';
+/* ---------- 13. HISTORY ---------- */
+function addToHistory(track){
+  history = history.filter(h => h.id !== track.id);
+  history.unshift(Object.assign({}, track, { playedAt: Date.now() }));
+  history = history.slice(0, 50);
+  saveJSON(STORE.history, history);
+  renderHistory();
+  updateOverview();
+}
+
+function renderHistory(){
+  const body = $('historyTableBody');
+  if (!body) return;
+
+  if (!history.length){
+    body.innerHTML = `<tr><td colspan="6" class="table-empty">No tracks played yet. Start listening to build your history.</td></tr>`;
     return;
   }
-  el.innerHTML = top.map((t, i) => `
-    <li>
-      <span class="rank">${i + 1}</span>
-      <div class="thumb"><img src="${escapeHTML(t.coverSmall || t.cover)}" alt="" onerror="this.style.display='none'" /></div>
-      <div class="meta">
+
+  body.innerHTML = history.map((t, i) => `
+    <tr data-index="${i}">
+      <td>
+        <div class="thumb"><img src="${escapeHTML(t.coverSmall || t.cover)}" alt="" onerror="this.style.display='none'" /></div>
+      </td>
+      <td class="title-cell">
         <b>${escapeHTML(t.title)}</b>
         <span>${escapeHTML(t.artist)}</span>
-      </div>
-    </li>`).join('');
+      </td>
+      <td>${escapeHTML(t.album)}</td>
+      <td>${formatTime(t.duration)}</td>
+      <td>${escapeHTML(timeAgo(t.playedAt))}</td>
+      <td>
+        <div class="row-actions">
+          <button class="icon-btn" data-act="play" title="Play">▶</button>
+          <button class="icon-btn" data-act="fav" title="Favorite">${trackIsFavorite(t) ? '❤' : '♡'}</button>
+          <button class="icon-btn icon-btn--danger" data-act="del" title="Remove">🗑</button>
+        </div>
+      </td>
+    </tr>`).join('');
 }
 
-function renderHistoryTable(){
-  const tbody = $('historyTableBody');
-  if (!tbody) return;
-  if (!history.length) {
-    tbody.innerHTML = '<tr><td colspan="6" class="table-empty">No listening history yet. Play a track to start.</td></tr>';
+function bindHistoryActions(){
+  const body = $('historyTableBody');
+  if (!body) return;
+  body.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const row = btn.closest('tr');
+    const idx = Number(row.dataset.index);
+    const track = history[idx];
+    if (!track) return;
+
+    const act = btn.dataset.act;
+    if (act === 'play') {
+      queue = [track];
+      queueIndex = 0;
+      loadTrack(track, true);
+    } else if (act === 'fav') {
+      toggleFavorite(track);
+      renderHistory();
+    } else if (act === 'del') {
+      history.splice(idx, 1);
+      saveJSON(STORE.history, history);
+      renderHistory();
+      updateOverview();
+      showToast('Removed from history', '');
+    }
+  });
+}
+
+/* ---------- 14. OVERVIEW ---------- */
+function updateOverview(){
+  $('ovHistory').textContent = formatPlays(history.length);
+  $('ovFavorites').textContent = formatPlays(favorites.length);
+  $('ovCategories').textContent = formatPlays(categories.length);
+  $('ovMedia').textContent = formatPlays(mediaFiles.length);
+
+  const topWrap = $('ovTopTracks');
+  if (topWrap){
+    if (!history.length){
+      topWrap.innerHTML = `<li class="table-empty">Nothing played yet.</li>`;
+    } else {
+      topWrap.innerHTML = history.slice(0, 5).map((t, i) => `
+        <li>
+          <span class="rank">${i + 1}</span>
+          <div class="thumb"><img src="${escapeHTML(t.coverSmall || t.cover)}" alt="" onerror="this.style.display='none'" /></div>
+          <div class="meta">
+            <b>${escapeHTML(t.title)}</b>
+            <span>${escapeHTML(t.artist)}</span>
+          </div>
+          <span class="plays">${escapeHTML(timeAgo(t.playedAt))}</span>
+        </li>`).join('');
+    }
+  }
+
+  const actWrap = $('ovActivity');
+  if (actWrap){
+    if (!history.length){
+      actWrap.innerHTML = `<li class="table-empty">No activity yet.</li>`;
+    } else {
+      const dots = ['', 'activity__dot--blue', 'activity__dot--green', 'activity__dot--red'];
+      actWrap.innerHTML = history.slice(0, 6).map((t, i) => `
+        <li>
+          <span class="activity__dot ${dots[i % dots.length]}"></span>
+          <span>Played <strong>${escapeHTML(t.title)}</strong> — ${escapeHTML(t.artist)}</span>
+          <time>${escapeHTML(timeAgo(t.playedAt))}</time>
+        </li>`).join('');
+    }
+  }
+}
+
+/* ---------- 15. LOADERS ---------- */
+async function loadChart(){
+  activeFilter = 'chart';
+  activeMood = null;
+  activeCategory = null;
+  musicTitle.innerHTML = 'Trending <span class="grad">Sounds</span>';
+  musicSubtitle.textContent = 'Top tracks right now on Deezer. Click any card to play the 30-second preview.';
+  clearMoodActive();
+  updateChipActive();
+  renderSkeletons(8);
+
+  try {
+    const raw = await fetchChart(24);
+    const tracks = raw.map(normalizeTrack).filter(Boolean);
+    renderTracks(tracks);
+  } catch (err) {
+    renderError(err.message, loadChart);
+  }
+}
+
+async function loadSearch(q){
+  const query = String(q || '').trim();
+  if (!query) return;
+
+  activeFilter = 'search';
+  activeMood = null;
+  activeCategory = null;
+  searchQuery = query;
+  musicTitle.innerHTML = 'Results for <span class="grad">' + escapeHTML(query) + '</span>';
+  musicSubtitle.textContent = 'Search results from the Deezer catalogue.';
+  clearMoodActive();
+  updateChipActive();
+
+  const token = ++searchToken;
+  searchForm.classList.add('is-loading');
+  renderSkeletons(8);
+
+  try {
+    const raw = await fetchSearch(query, 50);
+    if (token !== searchToken) return;
+    const tracks = raw.map(normalizeTrack).filter(Boolean);
+    renderTracks(tracks);
+
+    // remember search
+    recentSearches = [query, ...recentSearches.filter(s => s.toLowerCase() !== query.toLowerCase())].slice(0, 8);
+    saveJSON(STORE.searches, recentSearches);
+  } catch (err) {
+    if (token !== searchToken) return;
+    renderError(err.message, () => loadSearch(query));
+  } finally {
+    if (token === searchToken) searchForm.classList.remove('is-loading');
+  }
+}
+
+async function loadMood(mood){
+  const cfg = MOOD_LABELS[mood] || MOOD_LABELS.chill;
+  activeFilter = 'mood';
+  activeMood = mood;
+  activeCategory = null;
+
+  musicTitle.innerHTML = escapeHTML(cfg.title) + ' <span class="grad">Mood</span>';
+  musicSubtitle.textContent = cfg.sub;
+
+  document.querySelectorAll('.mood-card').forEach(c => {
+    c.classList.toggle('is-active', c.dataset.mood === mood);
+  });
+  updateChipActive();
+
+  const token = ++searchToken;
+  renderSkeletons(8);
+
+  try {
+    const raw = await fetchSearch(MOOD_QUERIES[mood] || mood, 40);
+    if (token !== searchToken) return;
+    renderTracks(raw.map(normalizeTrack).filter(Boolean));
+  } catch (err) {
+    if (token !== searchToken) return;
+    renderError(err.message, () => loadMood(mood));
+  }
+}
+
+function loadFavorites(){
+  activeFilter = 'favorites';
+  activeMood = null;
+  activeCategory = null;
+  musicTitle.innerHTML = 'Your <span class="grad">Favorites</span>';
+  musicSubtitle.textContent = 'Tracks you loved. Click any card to play.';
+  clearMoodActive();
+  updateChipActive();
+
+  if (!favorites.length){
+    renderEmpty('No favorites yet', 'Tap the heart on any track to save it here.');
     return;
   }
-  tbody.innerHTML = history.slice(0, 60).map(t => {
-    const ago = timeAgo(t.playedAt);
+  renderTracks(favorites.slice());
+}
+
+function clearMoodActive(){
+  document.querySelectorAll('.mood-card').forEach(c => c.classList.remove('is-active'));
+}
+
+/* ---------- 16. CHIPS ---------- */
+function renderChips(){
+  searchChips.innerHTML = '';
+
+  const trend = document.createElement('button');
+  trend.type = 'button';
+  trend.className = 'chip';
+  trend.dataset.chip = 'chart';
+  trend.innerHTML = '🔥 Trending';
+  searchChips.appendChild(trend);
+
+  categories.forEach(cat => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    chip.dataset.chip = 'category';
+    chip.dataset.category = cat.id;
+    chip.innerHTML = '<span class="cat-dot" style="background:' + escapeHTML(cat.color) + ';color:' + escapeHTML(cat.color) + '"></span>' + escapeHTML(cat.name);
+    searchChips.appendChild(chip);
+  });
+
+  const fav = document.createElement('button');
+  fav.type = 'button';
+  fav.className = 'chip';
+  fav.dataset.chip = 'favorites';
+  fav.innerHTML = '<span class="chip__heart">❤</span> Favorites';
+  searchChips.appendChild(fav);
+
+  updateChipActive();
+}
+
+function updateChipActive(){
+  searchChips.querySelectorAll('.chip').forEach(chip => {
+    const kind = chip.dataset.chip;
+    let active = false;
+    if (kind === 'chart' && activeFilter === 'chart') active = true;
+    if (kind === 'favorites' && activeFilter === 'favorites') active = true;
+    if (kind === 'category' && activeFilter === 'category' && chip.dataset.category === activeCategory) active = true;
+    chip.classList.toggle('is-active', active);
+  });
+}
+
+function handleChipClick(e){
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+  const kind = chip.dataset.chip;
+
+  if (kind === 'chart') { loadChart(); return; }
+  if (kind === 'favorites') { loadFavorites(); return; }
+  if (kind === 'category') {
+    const cat = categories.find(c => c.id === chip.dataset.category);
+    if (!cat) return;
+    activeFilter = 'category';
+    activeCategory = cat.id;
+    activeMood = null;
+    musicTitle.innerHTML = escapeHTML(cat.name) + ' <span class="grad">Playlist</span>';
+    musicSubtitle.textContent = 'Top ' + cat.name + ' tracks from Deezer.';
+    clearMoodActive();
+    updateChipActive();
+    loadSearch(cat.name);
+    // loadSearch resets filter to 'search'; restore
+    activeFilter = 'category';
+    activeCategory = cat.id;
+    updateChipActive();
+  }
+}
+
+/* ---------- 17. SEARCH SUGGESTIONS ---------- */
+let suggestionTracks = [];
+
+function hideSuggestions(){
+  searchSuggestions.classList.remove('is-open');
+}
+
+function renderRecentSuggestions(){
+  const items = recentSearches.slice(0, 6);
+  if (!items.length) { hideSuggestions(); return; }
+
+  searchSuggestions.innerHTML = '<div class="suggestion-label">Recent searches</div>' +
+    items.map(q => `
+      <div class="suggestion-item" data-query="${escapeHTML(q)}">
+        <span class="suggestion-item__icon">🕘</span>
+        <div class="suggestion-item__meta"><b>${escapeHTML(q)}</b></div>
+      </div>`).join('');
+  searchSuggestions.classList.add('is-open');
+}
+
+function renderTrackSuggestions(tracks){
+  suggestionTracks = tracks;
+  searchSuggestions.innerHTML = '<div class="suggestion-label">Tracks</div>' +
+    tracks.map((t, i) => `
+      <div class="suggestion-item" data-suggestion-index="${i}">
+        <img src="${escapeHTML(t.coverSmall)}" alt="" onerror="this.style.display='none'" />
+        <div class="suggestion-item__meta">
+          <b>${escapeHTML(t.title)}</b>
+          <span>${escapeHTML(t.artist)}</span>
+        </div>
+      </div>`).join('');
+  searchSuggestions.classList.add('is-open');
+}
+
+const doSuggest = debounce(async () => {
+  const q = searchInput.value.trim();
+  if (!q) { renderRecentSuggestions(); return; }
+
+  try {
+    const raw = await fetchSearch(q, 6);
+    const tracks = raw.map(normalizeTrack).filter(Boolean);
+    if (!tracks.length) { hideSuggestions(); return; }
+    renderTrackSuggestions(tracks);
+  } catch {
+    hideSuggestions();
+  }
+}, 320);
+
+searchSuggestions.addEventListener('click', (e) => {
+  const queryItem = e.target.closest('[data-query]');
+  if (queryItem) {
+    searchInput.value = queryItem.dataset.query;
+    searchClear.classList.add('is-visible');
+    hideSuggestions();
+    loadSearch(queryItem.dataset.query);
+    return;
+  }
+
+  const trackItem = e.target.closest('[data-suggestion-index]');
+  if (trackItem) {
+    const track = suggestionTracks[Number(trackItem.dataset.suggestionIndex)];
+    if (track) {
+      queue = [track];
+      queueIndex = 0;
+      loadTrack(track, true);
+      hideSuggestions();
+      document.getElementById('music').scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+});
+
+/* ---------- 18. CATEGORIES ---------- */
+function renderCategories(){
+  const wrap = $('catList');
+  if (!wrap) return;
+
+  if (!categories.length){
+    wrap.innerHTML = `<div class="table-empty">No categories yet. Add one to get started.</div>`;
+    return;
+  }
+
+  wrap.innerHTML = categories.map(cat => {
+    const plays = history.filter(h => {
+      const hay = (h.title + ' ' + h.artist + ' ' + h.album).toLowerCase();
+      return hay.includes(cat.name.toLowerCase());
+    }).length;
+
     return `
-      <tr>
-        <td><div class="thumb"><img src="${escapeHTML(t.coverSmall || t.cover)}" alt="" onerror="this.style.display='none'" /></div></td>
-        <td class="title-cell"><b>${escapeHTML(t.title)}</b><span>${escapeHTML(t.artist)}</span></td>
-        <td style="font-size:.86rem;color:var(--muted);">${escapeHTML(t.album)}</td>
-        <td style="font-size:.84rem;color:var(--muted);">${formatTime(t.duration)}</td>
-        <td style="font-size:.82rem;color:var(--muted-2);">${ago}</td>
-        <td>
-          <div class="row-actions">
-            <button class="icon-btn" data-history-play="${t.id}" title="Play">▶</button>
-            <button class="icon-btn icon-btn--danger" data-history-remove="${t.id}" title="Remove">✕</button>
-          </div>
-        </td>
-      </tr>`;
+      <div class="cat-row" data-id="${escapeHTML(cat.id)}">
+        <span class="cat-row__dot" style="background:${escapeHTML(cat.color)};color:${escapeHTML(cat.color)}"></span>
+        <span class="cat-row__name">${escapeHTML(cat.name)}</span>
+        <span class="cat-row__count">${plays} play${plays === 1 ? '' : 's'}</span>
+        <div class="row-actions">
+          <button class="icon-btn" data-act="edit" title="Edit">✎</button>
+          <button class="icon-btn icon-btn--danger" data-act="del" title="Delete">🗑</button>
+        </div>
+      </div>`;
   }).join('');
 }
 
-$('historyTableBody').addEventListener('click', (e) => {
-  const playBtn = e.target.closest('[data-history-play]');
-  if (playBtn) {
-    const id = Number(playBtn.dataset.historyPlay);
-    const track = history.find(h => h.id === id);
-    if (track) {
-      queue = history.slice();
-      queueIndex = queue.findIndex(t => t.id === id);
-      loadTrack(track, true);
-    }
-    return;
-  }
-  const removeBtn = e.target.closest('[data-history-remove]');
-  if (removeBtn) {
-    const id = Number(removeBtn.dataset.historyRemove);
-    history = history.filter(h => h.id !== id);
-    saveJSON(STORE.history, history);
-    updateDashboardStats();
-    renderHistoryTable();
-    renderOverviewTopTracks();
-  }
-});
-
-$('clearHistoryBtn').addEventListener('click', () => {
-  if (!history.length) { showToast('History is already empty'); return; }
-  openConfirm('Clear History?', 'This will remove all recently played tracks from your history.', () => {
-    history = [];
-    saveJSON(STORE.history, history);
-    updateDashboardStats();
-    renderHistoryTable();
-    renderOverviewTopTracks();
-    showToast('History cleared', 'ok');
-  });
-});
-
-function timeAgo(ts){
-  const diff = Date.now() - ts;
-  const mins = Math.floor(diff / 60000);
-  if (mins < 1) return 'just now';
-  if (mins < 60) return mins + 'm ago';
-  const hrs = Math.floor(mins / 60);
-  if (hrs < 24) return hrs + 'h ago';
-  const days = Math.floor(hrs / 24);
-  return days + 'd ago';
-}
-
-/* ---------- 17. CATEGORIES ---------- */
-const SWATCHES = ['#4D7CFF','#8A6CFF','#FF7A45','#38D39F','#FFC14D','#7A9BFF','#FF2A45','#C4122F'];
-let selectedCategoryColor = SWATCHES[0];
-
-function renderCategories(){
-  const el = $('catList');
-  if (!el) return;
-  if (!CATEGORIES.length) {
-    el.innerHTML = '<div class="table-empty">No categories yet. Click "Add Category" to create one.</div>';
-    return;
-  }
-  el.innerHTML = CATEGORIES.map(c => `
-    <div class="cat-row">
-      <span class="cat-row__dot" style="background:${c.color};color:${c.color};"></span>
-      <span class="cat-row__name">${escapeHTML(c.name)}</span>
-      <span class="cat-row__count">${favorites.filter(f => f.title).length} saved</span>
-      <div class="row-actions">
-        <button class="icon-btn" data-cat-edit="${c.id}" title="Edit">✎</button>
-        <button class="icon-btn icon-btn--danger" data-cat-del="${c.id}" title="Delete">✕</button>
-      </div>
-    </div>`).join('');
-}
-
-$('catList').addEventListener('click', (e) => {
-  const editBtn = e.target.closest('[data-cat-edit]');
-  if (editBtn) {
-    const c = CATEGORIES.find(x => x.id === editBtn.dataset.catEdit);
-    if (!c) return;
-    openCategoryModal(c);
-    return;
-  }
-  const delBtn = e.target.closest('[data-cat-del]');
-  if (delBtn) {
-    const c = CATEGORIES.find(x => x.id === delBtn.dataset.catDel);
-    if (!c) return;
-    openConfirm('Delete category?', 'Remove "' + c.name + '" from the list?', () => {
-      CATEGORIES = CATEGORIES.filter(x => x.id !== c.id);
-      saveJSON(STORE.categories, CATEGORIES);
-      renderCategories();
-      renderChips();
-      updateDashboardStats();
-      showToast('Category deleted', 'ok');
+function renderSwatches(selected){
+  const wrap = $('cfSwatches');
+  wrap.innerHTML = '';
+  SWATCHES.forEach(color => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch' + (color.toLowerCase() === String(selected || '').toLowerCase() ? ' is-selected' : '');
+    b.style.background = color;
+    b.dataset.color = color;
+    b.addEventListener('click', () => {
+      wrap.querySelectorAll('.swatch').forEach(s => s.classList.remove('is-selected'));
+      b.classList.add('is-selected');
     });
-  }
-});
-
-$('addCategoryBtn').addEventListener('click', () => openCategoryModal(null));
+    wrap.appendChild(b);
+  });
+}
 
 function openCategoryModal(cat){
   $('categoryModalTitle').textContent = cat ? 'Edit Category' : 'Add Category';
   $('cfId').value = cat ? cat.id : '';
   $('cfName').value = cat ? cat.name : '';
-  selectedCategoryColor = cat ? cat.color : SWATCHES[0];
-
-  const sw = $('cfSwatches');
-  sw.innerHTML = SWATCHES.map(c => `
-    <button type="button" class="swatch ${c === selectedCategoryColor ? 'is-selected' : ''}"
-            style="background:${c};" data-color="${c}" aria-label="Colour ${c}"></button>
-  `).join('');
-
-  sw.querySelectorAll('.swatch').forEach(el => {
-    el.addEventListener('click', () => {
-      selectedCategoryColor = el.dataset.color;
-      sw.querySelectorAll('.swatch').forEach(s => s.classList.toggle('is-selected', s === el));
-    });
-  });
-
+  renderSwatches(cat ? cat.color : SWATCHES[0]);
   openModal('categoryModal');
+  setTimeout(() => $('cfName').focus(), 120);
 }
 
-$('categoryForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const id = $('cfId').value;
-  const name = $('cfName').value.trim();
-  if (!name) return;
-
-  if (id) {
-    const c = CATEGORIES.find(x => x.id === id);
-    if (c) { c.name = name; c.color = selectedCategoryColor; }
-  } else {
-    CATEGORIES.push({ id: uid(), name, color: selectedCategoryColor });
-  }
-  saveJSON(STORE.categories, CATEGORIES);
-  renderCategories();
-  renderChips();
-  updateDashboardStats();
-  closeModal('categoryModal');
-  showToast('Category saved', 'ok');
-});
-
-/* ---------- 18. MEDIA LIBRARY ---------- */
-let MEDIA = loadJSON(STORE.media, [
-  { id:uid(), name:'studio-mic.jpg', src:'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=80' },
-  { id:uid(), name:'dj-console.jpg', src:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=80' },
-  { id:uid(), name:'headphones.jpg', src:'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80' },
-  { id:uid(), name:'speakers.jpg', src:'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=700&q=80' }
-]);
-
+/* ---------- 19. MEDIA ---------- */
 function renderMedia(){
   const grid = $('mediaGrid');
-  if (!grid) return;
-  $('mediaCount').textContent = MEDIA.length + ' file' + (MEDIA.length === 1 ? '' : 's');
+  const count = $('mediaCount');
+  if (count) count.textContent = mediaFiles.length + ' file' + (mediaFiles.length === 1 ? '' : 's');
 
-  if (!MEDIA.length) {
-    grid.innerHTML = '<div class="media-empty">No media yet. Drop images above to add them.</div>';
+  if (!grid) return;
+
+  if (!mediaFiles.length){
+    grid.innerHTML = `<div class="media-empty" style="grid-column:1/-1;">No media uploaded yet. Drop images above to build your library.</div>`;
     return;
   }
 
-  grid.innerHTML = MEDIA.map(m => `
-    <div class="media-item">
-      <img src="${escapeHTML(m.src)}" alt="${escapeHTML(m.name)}" onerror="this.style.display='none'" />
+  grid.innerHTML = mediaFiles.map((m, i) => `
+    <div class="media-item" data-index="${i}">
+      <img src="${escapeHTML(m.data)}" alt="${escapeHTML(m.name)}" />
       <span class="media-item__name">${escapeHTML(m.name)}</span>
-      <button class="media-item__del" data-media-del="${m.id}" aria-label="Delete">✕</button>
+      <button class="media-item__del" data-act="del" title="Delete">✕</button>
     </div>`).join('');
 }
 
-$('mediaGrid').addEventListener('click', (e) => {
-  const btn = e.target.closest('[data-media-del]');
-  if (!btn) return;
-  const id = btn.dataset.mediaDel;
-  MEDIA = MEDIA.filter(m => m.id !== id);
-  saveJSON(STORE.media, MEDIA);
-  renderMedia();
-  updateDashboardStats();
-  showToast('Image removed');
-});
+function handleMediaFiles(fileList){
+  const files = Array.from(fileList || []);
+  if (!files.length) return;
 
-const dropzone = $('dropzone');
-const mediaInput = $('mediaInput');
-
-dropzone.addEventListener('click', () => mediaInput.click());
-
-['dragenter','dragover'].forEach(ev => {
-  dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('is-drag'); });
-});
-['dragleave','drop'].forEach(ev => {
-  dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove('is-drag'); });
-});
-dropzone.addEventListener('drop', (e) => {
-  const files = e.dataTransfer.files;
-  handleMediaFiles(files);
-});
-mediaInput.addEventListener('change', () => {
-  handleMediaFiles(mediaInput.files);
-  mediaInput.value = '';
-});
-
-function handleMediaFiles(files){
-  if (!files || !files.length) return;
-  Array.from(files).forEach(file => {
-    if (!file.type.startsWith('image/')) return;
-    if (file.size > 3 * 1024 * 1024) {
-      showToast('"' + file.name + '" is too large (max 3MB)', 'warn');
+  files.forEach(file => {
+    if (!file.type.startsWith('image/')) {
+      showToast('Only image files are allowed.', 'warn');
       return;
     }
+    if (file.size > 3 * 1024 * 1024) {
+      showToast('"' + file.name + '" is larger than 3MB.', 'warn');
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = () => {
-      MEDIA.unshift({ id: uid(), name: file.name, src: reader.result });
-      saveJSON(STORE.media, MEDIA);
+      mediaFiles.push({ id: uid(), name: file.name, data: String(reader.result) });
+      saveJSON(STORE.media, mediaFiles);
       renderMedia();
-      updateDashboardStats();
+      updateOverview();
+      showToast('Uploaded ' + file.name, 'ok');
     };
+    reader.onerror = () => showToast('Could not read ' + file.name, 'warn');
     reader.readAsDataURL(file);
   });
 }
 
-/* ---------- 19. WEBSITE CONTENT ---------- */
-const DEFAULT_CONTENT = {
-  title1:'Feel the beat.',
-  title2:'Own the sound',
-  tagline:'Music for a better mood',
-  desc:'OUDIO MACK is a modern music home for artists, producers and listeners. Search millions of tracks, stream 30-second previews and experience music in a clean, beautiful space built for the way you listen.',
-  stat1Val:'90M+', stat1Label:'TRACKS ON DEEZER',
-  stat2Val:'30s', stat2Label:'INSTANT PREVIEWS',
-  stat3Val:'4.9★', stat3Label:'USER RATING',
-  about:'OUDIO MACK was founded with one simple idea: music deserves a platform that respects both the creator and the listener. We pair beautiful design with a smooth listening experience so you can focus on what matters — the sound.\n\nFrom independent producers to established labels, thousands of artists use OUDIO MACK to share tracks and connect with a global audience. Our promise is simple: great music, beautifully presented.\n\nWe are proud to be a creator-first platform — transparent, fair and always evolving.',
-  ceoName:'INNOCENT',
-  ceoRole:'Founder & CEO',
-  ceoQuote:'“Great music deserves a great stage. OUDIO MACK is that stage.”'
-};
+/* ---------- 20. CONTENT ---------- */
+function renderHeadline(el, text){
+  const t = String(text || '').trim();
+  if (!t) { el.innerHTML = ''; return; }
 
-let CONTENT = loadJSON(STORE.content, DEFAULT_CONTENT);
+  let core = t;
+  let dot = '';
+  if (core.endsWith('.')) { core = core.slice(0, -1); dot = '.'; }
+
+  const parts = core.split(/\s+/);
+  const last = parts.pop() || '';
+  const head = parts.length ? escapeHTML(parts.join(' ')) + ' ' : '';
+
+  el.innerHTML = head +
+    '<span class="grad">' + escapeHTML(last) + '</span>' +
+    (dot ? '<span class="red-dot">.</span>' : '');
+}
+
+function renderAbout(text){
+  const paras = String(text || '').split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  $('aboutStory').innerHTML = paras.map(p =>
+    '<p>' + escapeHTML(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</p>'
+  ).join('');
+}
 
 function applyContent(){
-  $('heroTitle1').innerHTML = escapeHTML(CONTENT.title1).replace('beat', '<span class="grad">beat</span>');
-  // keep simple — replace the first word span safely
-  $('heroTitle1').innerHTML = CONTENT.title1.replace('beat', '<span class="grad">beat</span>');
-  $('heroTitle2').innerHTML = CONTENT.title2.replace(/\b(\w+)\b(?=.*)/, m => '<span class="grad">' + m + '</span>');
-  // simpler: just insert gradient around the whole line 2 text
-  $('heroTitle2').innerHTML = '<span class="grad">' + escapeHTML(CONTENT.title2) + '</span><span class="red-dot">.</span>';
+  renderHeadline($('heroTitle1'), contentData.title1);
+  renderHeadline($('heroTitle2'), contentData.title2);
+  $('heroTagline').textContent = contentData.tagline;
+  $('heroDesc').textContent = contentData.desc;
 
-  $('heroTagline').textContent = CONTENT.tagline;
-  $('heroDesc').textContent = CONTENT.desc;
-  $('stat1Val').textContent = CONTENT.stat1Val;
-  $('stat1Label').textContent = CONTENT.stat1Label;
-  $('stat2Val').textContent = CONTENT.stat2Val;
-  $('stat2Label').textContent = CONTENT.stat2Label;
-  $('stat3Val').textContent = CONTENT.stat3Val;
-  $('stat3Label').textContent = CONTENT.stat3Label;
+  $('stat1Val').textContent = contentData.stat1Val;
+  $('stat1Label').textContent = contentData.stat1Label;
+  $('stat2Val').textContent = contentData.stat2Val;
+  $('stat2Label').textContent = contentData.stat2Label;
+  $('stat3Val').textContent = contentData.stat3Val;
+  $('stat3Label').textContent = contentData.stat3Label;
 
-  const about = $('aboutStory');
-  if (about) {
-    about.innerHTML = CONTENT.about.split(/\n\s*\n/).map(p => '<p>' + escapeHTML(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</p>').join('');
-  }
+  renderAbout(contentData.about);
 
-  $('ceoName').textContent = CONTENT.ceoName;
-  $('ceoRole').textContent = CONTENT.ceoRole;
-  $('ceoQuote').textContent = CONTENT.ceoQuote;
-  $('ceoAvatar').textContent = (CONTENT.ceoName || 'I').charAt(0).toUpperCase();
+  $('ceoName').textContent = contentData.ceoName;
+  $('ceoRole').textContent = contentData.ceoRole;
+  $('ceoQuote').textContent = contentData.ceoQuote;
+  $('ceoAvatar').textContent = (contentData.ceoName || 'M').trim().charAt(0).toUpperCase();
 
-  $('footerCeo').textContent = CONTENT.ceoName;
-  $('dashAdminName').textContent = CONTENT.ceoName;
-  $('dashAvatar').textContent = (CONTENT.ceoName || 'I').charAt(0).toUpperCase();
+  $('dashAdminName').textContent = contentData.ceoName;
+  $('dashAvatar').textContent = (contentData.ceoName || 'M').trim().charAt(0).toUpperCase();
+  $('footerCeo').textContent = contentData.ceoName;
 }
 
 function fillContentForm(){
-  $('cTitle1').value = CONTENT.title1;
-  $('cTitle2').value = CONTENT.title2;
-  $('cTagline').value = CONTENT.tagline;
-  $('cDesc').value = CONTENT.desc;
-  $('cStat1Val').value = CONTENT.stat1Val;
-  $('cStat1Label').value = CONTENT.stat1Label;
-  $('cStat2Val').value = CONTENT.stat2Val;
-  $('cStat2Label').value = CONTENT.stat2Label;
-  $('cStat3Val').value = CONTENT.stat3Val;
-  $('cStat3Label').value = CONTENT.stat3Label;
-  $('cAbout').value = CONTENT.about;
-  $('cCeoName').value = CONTENT.ceoName;
-  $('cCeoRole').value = CONTENT.ceoRole;
-  $('cCeoQuote').value = CONTENT.ceoQuote;
+  $('cTitle1').value = contentData.title1;
+  $('cTitle2').value = contentData.title2;
+  $('cTagline').value = contentData.tagline;
+  $('cDesc').value = contentData.desc;
+  $('cStat1Val').value = contentData.stat1Val;
+  $('cStat1Label').value = contentData.stat1Label;
+  $('cStat2Val').value = contentData.stat2Val;
+  $('cStat2Label').value = contentData.stat2Label;
+  $('cStat3Val').value = contentData.stat3Val;
+  $('cStat3Label').value = contentData.stat3Label;
+  $('cAbout').value = contentData.about;
+  $('cCeoName').value = contentData.ceoName;
+  $('cCeoRole').value = contentData.ceoRole;
+  $('cCeoQuote').value = contentData.ceoQuote;
 }
 
-$('contentForm').addEventListener('submit', (e) => {
-  e.preventDefault();
-  CONTENT.title1 = $('cTitle1').value;
-  CONTENT.title2 = $('cTitle2').value;
-  CONTENT.tagline = $('cTagline').value;
-  CONTENT.desc = $('cDesc').value;
-  CONTENT.stat1Val = $('cStat1Val').value;
-  CONTENT.stat1Label = $('cStat1Label').value;
-  CONTENT.stat2Val = $('cStat2Val').value;
-  CONTENT.stat2Label = $('cStat2Label').value;
-  CONTENT.stat3Val = $('cStat3Val').value;
-  CONTENT.stat3Label = $('cStat3Label').value;
-  CONTENT.about = $('cAbout').value;
-  CONTENT.ceoName = $('cCeoName').value;
-  CONTENT.ceoRole = $('cCeoRole').value;
-  CONTENT.ceoQuote = $('cCeoQuote').value;
-
-  saveJSON(STORE.content, CONTENT);
-  applyContent();
-  showToast('Content saved', 'ok');
-});
-
-/* ---------- 20. MODALS & TOASTS ---------- */
+/* ---------- 21. MODALS ---------- */
 function openModal(id){
-  const el = $(id);
-  if (!el) return;
-  el.classList.add('is-open');
-  el.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-}
-function closeModal(id){
-  const el = $(id);
-  if (!el) return;
-  el.classList.remove('is-open');
-  el.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  const m = $(id);
+  if (!m) return;
+  m.classList.add('is-open');
+  m.setAttribute('aria-hidden', 'false');
 }
 
-document.querySelectorAll('[data-close-modal]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const modal = btn.closest('.modal');
-    if (modal) closeModal(modal.id);
-  });
-});
+function closeModalEl(m){
+  if (!m) return;
+  m.classList.remove('is-open');
+  m.setAttribute('aria-hidden', 'true');
+}
 
-document.querySelectorAll('.modal').forEach(modal => {
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal(modal.id);
-  });
-});
+let confirmAction = null;
 
-let confirmCallback = null;
-
-function openConfirm(title, text, cb){
+function askConfirm(title, text, okLabel, onOk){
   $('confirmTitle').textContent = title;
   $('confirmText').textContent = text;
-  confirmCallback = cb;
+  $('confirmOk').textContent = okLabel || 'Delete';
+  confirmAction = onOk;
   openModal('confirmModal');
 }
 
-$('confirmOk').addEventListener('click', () => {
-  closeModal('confirmModal');
-  if (typeof confirmCallback === 'function') confirmCallback();
-  confirmCallback = null;
-});
-
-function showToast(message, type){
-  const wrap = $('toasts');
-  if (!wrap) return;
-  const el = document.createElement('div');
-  el.className = 'toast' + (type ? ' toast--' + type : '');
-  el.textContent = message;
-  wrap.appendChild(el);
-
-  setTimeout(() => {
-    el.classList.add('is-out');
-    setTimeout(() => el.remove(), 350);
-  }, 3200);
-}
-
-/* ---------- 21. SCROLL / NAV / REVEAL ---------- */
-$('year').textContent = new Date().getFullYear();
-
-const navEl = $('nav');
-const scrollProgress = $('scrollProgress');
-const toTop = $('toTop');
-
-window.addEventListener('scroll', () => {
-  navEl.classList.toggle('is-stuck', window.scrollY > 30);
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-  scrollProgress.style.width = pct + '%';
-  toTop.classList.toggle('is-visible', window.scrollY > 500);
-}, { passive: true });
-
-toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-
-/* Mobile menu */
-const burger = $('burger');
-const navLinks = $('navLinks');
-
-burger.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('is-open');
-  burger.classList.toggle('is-open', open);
-  burger.setAttribute('aria-expanded', open);
-});
-
-navLinks.querySelectorAll('a').forEach(link => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('is-open');
-    burger.classList.remove('is-open');
-    burger.setAttribute('aria-expanded', 'false');
-  });
-});
-
-/* Scroll reveal */
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
 /* ---------- 22. INIT ---------- */
 function init(){
-  // Content
+  // year
+  $('year').textContent = new Date().getFullYear();
+
+  // content
   applyContent();
   fillContentForm();
 
-  // Categories & media
+  // chips & dashboard data
+  renderChips();
   renderCategories();
   renderMedia();
+  renderHistory();
+  updateOverview();
 
-  // Chips & mood
-  renderChips();
-  updateMoodActive();
+  // volume
+  updateVolumeUI();
 
-  // Volume
-  setVolume(volume);
-  updateMuteBtn();
-
-  // Dashboard stats
-  updateDashboardStats();
-  renderHistoryTable();
-  renderOverviewTopTracks();
-
-  // Load chart
+  // initial chart
   loadChart();
+
+  /* ---- Moods ---- */
+  moodsGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.mood-card');
+    if (!btn) return;
+    loadMood(btn.dataset.mood);
+    document.getElementById('music').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  /* ---- Chips ---- */
+  searchChips.addEventListener('click', handleChipClick);
+
+  /* ---- Search form ---- */
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    hideSuggestions();
+    const q = searchInput.value.trim();
+    if (!q) { showToast('Type something to search.', 'warn'); return; }
+    loadSearch(q);
+    document.getElementById('music').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  searchInput.addEventListener('input', () => {
+    searchClear.classList.toggle('is-visible', searchInput.value.length > 0);
+    doSuggest();
+  });
+
+  searchInput.addEventListener('focus', () => {
+    if (!searchInput.value.trim()) renderRecentSuggestions();
+    else doSuggest();
+  });
+
+  searchClear.addEventListener('click', () => {
+    searchInput.value = '';
+    searchClear.classList.remove('is-visible');
+    hideSuggestions();
+    searchInput.focus();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-wrap')) hideSuggestions();
+  });
+
+  /* ---- Player ---- */
+  playBtn.addEventListener('click', togglePlay);
+  nextBtn.addEventListener('click', nextTrack);
+  prevBtn.addEventListener('click', prevTrack);
+
+  shuffleBtn.addEventListener('click', () => {
+    shuffle = !shuffle;
+    shuffleBtn.classList.toggle('ctrl--active', shuffle);
+    showToast(shuffle ? 'Shuffle on' : 'Shuffle off', '');
+  });
+
+  repeatBtn.addEventListener('click', () => {
+    repeat = repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off';
+    repeatBtn.classList.toggle('ctrl--active', repeat !== 'off');
+    repeatBtn.textContent = repeat === 'one' ? '🔂' : '🔁';
+    showToast('Repeat: ' + repeat, '');
+  });
+
+  likeBtn.addEventListener('click', () => {
+    if (!currentTrack) return;
+    toggleFavorite(currentTrack);
+  });
+
+  muteBtn.addEventListener('click', () => {
+    isMuted = !isMuted;
+    audio.muted = isMuted;
+    updateVolumeUI();
+  });
+
+  progressBar.addEventListener('click', (e) => {
+    if (!audio.duration || isNaN(audio.duration)) return;
+    const rect = progressBar.getBoundingClientRect();
+    const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    audio.currentTime = pct * audio.duration;
+  });
+
+  volumeBar.addEventListener('click', (e) => {
+    const rect = volumeBar.getBoundingClientRect();
+    const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    volume = pct;
+    isMuted = false;
+    audio.muted = false;
+    audio.volume = volume;
+    saveJSON(STORE.volume, volume);
+    updateVolumeUI();
+  });
+
+  /* ---- Keyboard ---- */
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('input, textarea, select')) return;
+    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    if (e.code === 'ArrowRight' && e.shiftKey) nextTrack();
+    if (e.code === 'ArrowLeft' && e.shiftKey) prevTrack();
+  });
+
+  /* ---- Dashboard nav ---- */
+  const dashNav = $('dashNav');
+  dashNav.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-tab]');
+    if (!btn) return;
+    dashNav.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === btn));
+    document.querySelectorAll('.dash-panel').forEach(p => {
+      p.classList.toggle('is-active', p.id === 'tab-' + btn.dataset.tab);
+    });
+    if (btn.dataset.tab === 'overview') updateOverview();
+    if (btn.dataset.tab === 'categories') renderCategories();
+    if (btn.dataset.tab === 'media') renderMedia();
+    if (btn.dataset.tab === 'history') renderHistory();
+  });
+
+  /* ---- History clear ---- */
+  $('clearHistoryBtn').addEventListener('click', () => {
+    if (!history.length) { showToast('History is already empty.', ''); return; }
+    askConfirm('Clear History?', 'This will remove all ' + history.length + ' played tracks from your history.', 'Clear All', () => {
+      history = [];
+      saveJSON(STORE.history, history);
+      renderHistory();
+      updateOverview();
+      showToast('History cleared', 'ok');
+    });
+  });
+  bindHistoryActions();
+
+  /* ---- Categories ---- */
+  $('addCategoryBtn').addEventListener('click', () => openCategoryModal(null));
+
+  $('catList').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    const row = btn.closest('.cat-row');
+    const id = row.dataset.id;
+    const cat = categories.find(c => c.id === id);
+    if (!cat) return;
+
+    if (btn.dataset.act === 'edit') {
+      openCategoryModal(cat);
+    } else if (btn.dataset.act === 'del') {
+      askConfirm('Delete Category?', 'Delete "' + cat.name + '" from your categories?', 'Delete', () => {
+        categories = categories.filter(c => c.id !== id);
+        saveJSON(STORE.categories, categories);
+        renderCategories();
+        renderChips();
+        updateOverview();
+        showToast('Category deleted', 'ok');
+      });
+    }
+  });
+
+  $('categoryForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('cfName').value.trim();
+    if (!name) return;
+
+    const selected = $('cfSwatches').querySelector('.swatch.is-selected');
+    const color = selected ? selected.dataset.color : SWATCHES[0];
+    const id = $('cfId').value;
+
+    if (id) {
+      const cat = categories.find(c => c.id === id);
+      if (cat) { cat.name = name; cat.color = color; }
+      showToast('Category updated', 'ok');
+    } else {
+      categories.push({ id: uid(), name, color });
+      showToast('Category added', 'ok');
+    }
+
+    saveJSON(STORE.categories, categories);
+    renderCategories();
+    renderChips();
+    updateOverview();
+    closeModalEl($('categoryModal'));
+  });
+
+  /* ---- Media ---- */
+  const dropzone = $('dropzone');
+  const mediaInput = $('mediaInput');
+
+  dropzone.addEventListener('click', () => mediaInput.click());
+  mediaInput.addEventListener('change', (e) => {
+    handleMediaFiles(e.target.files);
+    mediaInput.value = '';
+  });
+
+  ['dragenter', 'dragover'].forEach(evt => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.add('is-drag');
+    });
+  });
+  ['dragleave', 'drop'].forEach(evt => {
+    dropzone.addEventListener(evt, (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('is-drag');
+    });
+  });
+  dropzone.addEventListener('drop', (e) => {
+    handleMediaFiles(e.dataTransfer.files);
+  });
+
+  $('mediaGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-act="del"]');
+    if (!btn) return;
+    const item = btn.closest('.media-item');
+    const idx = Number(item.dataset.index);
+    const file = mediaFiles[idx];
+    if (!file) return;
+
+    askConfirm('Delete Media?', 'Remove "' + file.name + '" from the library?', 'Delete', () => {
+      mediaFiles.splice(idx, 1);
+      saveJSON(STORE.media, mediaFiles);
+      renderMedia();
+      updateOverview();
+      showToast('Media deleted', 'ok');
+    });
+  });
+
+  /* ---- Content form ---- */
+  $('contentForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    contentData = {
+      title1: $('cTitle1').value.trim() || DEFAULT_CONTENT.title1,
+      title2: $('cTitle2').value.trim() || DEFAULT_CONTENT.title2,
+      tagline: $('cTagline').value.trim() || DEFAULT_CONTENT.tagline,
+      desc: $('cDesc').value.trim() || DEFAULT_CONTENT.desc,
+      stat1Val: $('cStat1Val').value.trim() || DEFAULT_CONTENT.stat1Val,
+      stat1Label: $('cStat1Label').value.trim() || DEFAULT_CONTENT.stat1Label,
+      stat2Val: $('cStat2Val').value.trim() || DEFAULT_CONTENT.stat2Val,
+      stat2Label: $('cStat2Label').value.trim() || DEFAULT_CONTENT.stat2Label,
+      stat3Val: $('cStat3Val').value.trim() || DEFAULT_CONTENT.stat3Val,
+      stat3Label: $('cStat3Label').value.trim() || DEFAULT_CONTENT.stat3Label,
+      about: $('cAbout').value.trim() || DEFAULT_CONTENT.about,
+      ceoName: $('cCeoName').value.trim() || DEFAULT_CONTENT.ceoName,
+      ceoRole: $('cCeoRole').value.trim() || DEFAULT_CONTENT.ceoRole,
+      ceoQuote: $('cCeoQuote').value.trim() || DEFAULT_CONTENT.ceoQuote
+    };
+    saveJSON(STORE.content, contentData);
+    applyContent();
+    showToast('Website content saved', 'ok');
+  });
+
+  /* ---- Modals ---- */
+  document.querySelectorAll('.modal').forEach(modal => {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModalEl(modal);
+    });
+    modal.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => closeModalEl(modal));
+    });
+  });
+
+  $('confirmOk').addEventListener('click', () => {
+    const fn = confirmAction;
+    confirmAction = null;
+    closeModalEl($('confirmModal'));
+    if (typeof fn === 'function') fn();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Escape') {
+      document.querySelectorAll('.modal.is-open').forEach(closeModalEl);
+      hideSuggestions();
+    }
+  });
+
+  /* ---- Navigation ---- */
+  const nav = $('nav');
+  const burger = $('burger');
+  const navLinks = $('navLinks');
+
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('is-open');
+    burger.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+
+  navLinks.addEventListener('click', (e) => {
+    if (e.target.matches('a')) {
+      navLinks.classList.remove('is-open');
+      burger.classList.remove('is-open');
+      burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---- Scroll effects ---- */
+  const progress = $('scrollProgress');
+  const toTop = $('toTop');
+
+  const onScroll = () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+    progress.style.width = pct + '%';
+    nav.classList.toggle('is-stuck', scrollTop > 12);
+    toTop.classList.toggle('is-visible', scrollTop > 520);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---- Reveal animations ---- */
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+  }
 }
 
-init();
-
-/* ---------- 23. ACTIVITY FEED (static demo) ---------- */
-(function renderActivity(){
-  const list = [
-    { text:'Listening history synced', time:'2m', type:'red' },
-    { text:'Favorites updated automatically', time:'1h', type:'blue' },
-    { text:'Deezer catalogue connected', time:'5h', type:'green' },
-    { text:'New category added', time:'1d', type:'' },
-    { text:'Media library updated', time:'2d', type:'blue' },
-    { text:'Website content saved', time:'3d', type:'green' }
-  ];
-  const el = $('ovActivity');
-  if (!el) return;
-  el.innerHTML = list.map(a => `
-    <li>
-      <span class="activity__dot ${a.type ? 'activity__dot--' + a.type : ''}"></span>
-      <span>${escapeHTML(a.text)}</span>
-      <time>${a.time}</time>
-    </li>`).join('');
-})();
+/* ---------- BOOT ---------- */
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 </script>
 
 </body>
