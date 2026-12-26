@@ -1,0 +1,3670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="OUDIO MACK — premium music platform powered by Deezer. Search, stream and discover millions of tracks." />
+<meta name="theme-color" content="#05070F" />
+<title>OUDIO MACK — Music For A Better Mood</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root{
+  --black:        #05070F;
+  --black-soft:   #080B18;
+  --navy:         #0B1437;
+  --navy-2:       #101C4A;
+  --blue-line:    #1B2F7A;
+
+  --blue-accent:  #4D7CFF;
+  --blue-accent-2:#7A9BFF;
+  --blue-glow:    rgba(77,124,255,.55);
+
+  --red:          #FF2A45;
+  --red-dark:     #C4122F;
+  --red-glow:     rgba(255,42,69,.45);
+
+  --green:        #38D39F;
+
+  --text:         #EEF1FA;
+  --muted:        #9AA4C4;
+  --muted-2:      #6C7699;
+
+  --radius:       18px;
+  --radius-sm:    12px;
+  --radius-lg:    26px;
+  --ease:         cubic-bezier(.22,.61,.36,1);
+  --shadow:       0 18px 50px rgba(0,0,0,.55);
+  --container:    1200px;
+}
+
+/* ============================================================
+   2. BASE RESET
+   ============================================================ */
+*,*::before,*::after{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+
+body{
+  font-family:'Inter', system-ui, -apple-system, sans-serif;
+  background:var(--black);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  padding-bottom:96px;
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+}
+
+h1,h2,h3,h4{ font-family:'Outfit', sans-serif; line-height:1.1; letter-spacing:-.02em; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; border:none; background:none; color:var(--text); }
+img{ max-width:100%; display:block; }
+ul{ list-style:none; }
+
+.container{ width:100%; max-width:var(--container); margin-inline:auto; padding-inline:22px; }
+section[id]{ scroll-margin-top:86px; }
+
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:var(--black); }
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,var(--blue-accent),var(--navy-2));
+  border-radius:99px; border:2px solid var(--black);
+}
+::-webkit-scrollbar-thumb:hover{ background:var(--blue-accent); }
+::selection{ background:var(--blue-accent); color:#fff; }
+
+.img-wrap{
+  position:relative;
+  background:linear-gradient(135deg, #101C4A, #05070F);
+  overflow:hidden;
+}
+.img-wrap img{
+  width:100%; height:100%;
+  object-fit:cover; display:block;
+  transition:transform .6s var(--ease);
+}
+
+/* ============================================================
+   3. REUSABLE COMPONENTS
+   ============================================================ */
+.grad{
+  background:linear-gradient(92deg,#4D7CFF,#7AA2FF);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.red-dot{ color:var(--red); }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:11px 20px; border-radius:99px;
+  font-weight:600; font-size:.92rem;
+  transition:transform .25s var(--ease), box-shadow .25s, background .25s, color .25s, border-color .25s;
+  white-space:nowrap;
+}
+.btn:active{ transform:scale(.97); }
+
+.btn--primary{
+  background:linear-gradient(135deg,#2A46C9,#16245C);
+  color:#fff;
+  border:1px solid rgba(77,124,255,.4);
+  box-shadow:0 10px 26px -10px rgba(42,70,201,.85);
+}
+.btn--primary:hover{
+  transform:translateY(-2px);
+  box-shadow:0 16px 34px -10px rgba(42,70,201,.95);
+  border-color:rgba(255,42,69,.55);
+}
+
+.btn--outline{
+  border:1px solid var(--blue-line);
+  background:rgba(16,28,74,.45);
+  color:var(--text);
+  backdrop-filter:blur(8px);
+}
+.btn--outline:hover{ border-color:var(--blue-accent); color:#fff; transform:translateY(-2px); }
+
+.btn--danger{
+  background:linear-gradient(135deg,#C4122F,#8E0A20);
+  color:#fff;
+  border:1px solid rgba(255,42,69,.5);
+  box-shadow:0 10px 26px -10px var(--red-glow);
+}
+.btn--danger:hover{ transform:translateY(-2px); border-color:rgba(255,42,69,.85); }
+
+.btn--ghost{ color:var(--muted); }
+.btn--ghost:hover{ color:var(--blue-accent-2); }
+.btn--lg{ padding:15px 30px; font-size:1rem; }
+
+.glass{
+  background:linear-gradient(160deg, rgba(16,28,74,.62), rgba(8,11,24,.72));
+  border:1px solid rgba(27,47,122,.55);
+  border-radius:var(--radius);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+
+.pill{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 15px; border-radius:99px;
+  font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--muted);
+  background:rgba(16,28,74,.55);
+  border:1px solid rgba(77,124,255,.3);
+}
+.pill .dot{
+  width:7px; height:7px; border-radius:50%; background:var(--red);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{ box-shadow:0 0 0 0 var(--red-glow); }
+  70%{ box-shadow:0 0 0 10px rgba(255,42,69,0); }
+  100%{ box-shadow:0 0 0 0 rgba(255,42,69,0); }
+}
+
+.section{ padding:96px 0; position:relative; }
+.section__head{ max-width:640px; margin-bottom:46px; }
+.section__head h2{ font-size:clamp(1.9rem,4vw,2.9rem); font-weight:800; }
+.section__head p{ color:var(--muted); margin-top:14px; font-size:1.02rem; }
+
+.reveal{
+  opacity:0; transform:translateY(26px);
+  transition:opacity .7s var(--ease), transform .7s var(--ease);
+}
+.reveal.is-visible{ opacity:1; transform:none; }
+
+/* ============================================================
+   4. SCROLL PROGRESS BAR
+   ============================================================ */
+.scroll-progress{
+  position:fixed; top:0; left:0; height:3px; width:0%;
+  background:linear-gradient(90deg,var(--blue-accent),var(--red));
+  z-index:1001;
+  border-radius:0 3px 3px 0;
+  transition:width .08s linear;
+}
+
+/* ============================================================
+   5. NAVIGATION
+   ============================================================ */
+.nav{
+  position:fixed; inset:0 0 auto 0; z-index:900;
+  transition:background .35s var(--ease), border-color .35s;
+  border-bottom:1px solid transparent;
+}
+.nav.is-stuck{
+  background:rgba(5,7,15,.82);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-bottom-color:rgba(27,47,122,.5);
+}
+.nav__inner{
+  display:flex; align-items:center; justify-content:space-between; gap:24px;
+  height:74px;
+}
+
+.brand{ display:flex; align-items:center; gap:11px; font-weight:800; }
+.brand__mark{
+  width:38px; height:38px; border-radius:12px;
+  display:grid; place-items:center;
+  background:linear-gradient(135deg,#1B2F7A,#0B1437);
+  border:1px solid rgba(77,124,255,.35);
+  color:var(--red); font-size:.82rem;
+  box-shadow:0 8px 22px -6px rgba(0,0,0,.6);
+}
+.brand__text{ font-family:'Outfit',sans-serif; font-size:1.16rem; letter-spacing:.04em; }
+.brand__text em{ color:var(--red); font-style:normal; }
+
+.nav__links{ display:flex; align-items:center; gap:6px; }
+.nav__links a{
+  padding:9px 18px; border-radius:99px;
+  font-size:.93rem; font-weight:500; color:var(--muted);
+  transition:color .22s, background .22s;
+}
+.nav__links a:hover{ color:#fff; background:rgba(77,124,255,.12); }
+
+.nav__cta-link{ display:none; }
+
+.nav__actions{ display:flex; align-items:center; gap:10px; }
+
+.burger{
+  display:none; width:44px; height:44px; border-radius:12px;
+  border:1px solid var(--blue-line); background:rgba(16,28,74,.5);
+  flex-direction:column; align-items:center; justify-content:center; gap:5px;
+}
+.burger span{
+  width:19px; height:2px; background:var(--text); border-radius:2px;
+  transition:transform .3s var(--ease), opacity .25s;
+}
+.burger.is-open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+.burger.is-open span:nth-child(2){ opacity:0; }
+.burger.is-open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+/* ============================================================
+   6. HERO
+   ============================================================ */
+.hero{
+  position:relative; padding:124px 0 64px; overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 10% -8%, rgba(42,70,201,.24), transparent 62%),
+    radial-gradient(900px 580px at 94% 8%, rgba(27,47,122,.55), transparent 65%),
+    radial-gradient(420px 260px at 78% 90%, rgba(255,42,69,.06), transparent 70%),
+    var(--black);
+}
+.glow{
+  position:absolute; border-radius:50%; filter:blur(90px);
+  pointer-events:none; opacity:.5;
+}
+.glow--1{
+  width:380px; height:380px; top:-110px; left:-90px;
+  background:#16245C; animation:float 9s ease-in-out infinite;
+}
+.glow--2{
+  width:460px; height:460px; bottom:-180px; right:-120px;
+  background:#1B2F7A; animation:float 11s ease-in-out infinite reverse;
+}
+@keyframes float{
+  0%,100%{ transform:translate(0,0) scale(1); }
+  50%{ transform:translate(22px,-26px) scale(1.07); }
+}
+
+.hero__inner{
+  position:relative; z-index:2;
+  display:grid; grid-template-columns:1.04fr .96fr; gap:56px; align-items:center;
+}
+
+.hero__copy h1{
+  font-size:clamp(2.6rem,6vw,4.3rem); font-weight:900;
+  margin:22px 0 16px;
+}
+.hero__copy .tagline{
+  display:flex; align-items:center; gap:12px;
+  font-size:.74rem; letter-spacing:.28em; text-transform:uppercase;
+  color:var(--muted); font-weight:600; margin-bottom:18px;
+}
+.hero__copy .tagline::before,
+.hero__copy .tagline::after{
+  content:''; height:1px; width:38px;
+  background:linear-gradient(90deg,var(--red),transparent);
+}
+.hero__copy .tagline::after{
+  background:linear-gradient(90deg,transparent,var(--red));
+}
+.hero__desc{ color:var(--muted); font-size:1.06rem; max-width:520px; }
+
+.hero__cta{ display:flex; gap:13px; flex-wrap:wrap; margin:30px 0 38px; }
+
+.hero__stats{ display:flex; gap:36px; flex-wrap:wrap; }
+.hero__stat b{
+  display:block; font-family:'Outfit',sans-serif;
+  font-size:1.7rem; font-weight:800; color:#fff;
+}
+.hero__stat span{ font-size:.8rem; color:var(--muted-2); letter-spacing:.05em; }
+
+.hero__visual{
+  position:relative; width:100%; max-width:520px; margin-inline:auto;
+  padding:10px 0;
+}
+.visual-main{
+  position:relative; border-radius:var(--radius-lg); overflow:hidden;
+  border:1px solid rgba(27,47,122,.7);
+  box-shadow:var(--shadow);
+  aspect-ratio:4 / 4.7;
+}
+.visual-main > .img-wrap{ position:absolute; inset:0; }
+.visual-main > .img-wrap img{ width:100%; height:100%; object-fit:cover; }
+.visual-main::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(5,7,15,.05) 40%, rgba(5,7,15,.86) 100%);
+  pointer-events:none;
+}
+
+.mini-now{
+  position:absolute; left:16px; right:16px; bottom:16px; z-index:2;
+  display:flex; align-items:center; gap:11px;
+  padding:11px 13px; border-radius:14px;
+  background:rgba(5,7,15,.82);
+  border:1px solid rgba(77,124,255,.35);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.mini-now__cover{
+  width:42px; height:42px; border-radius:10px; flex:0 0 auto;
+  border:1px solid rgba(27,47,122,.8);
+}
+.mini-now__meta{ flex:1; min-width:0; }
+.mini-now__meta b{
+  display:block; font-size:.86rem; font-weight:700;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.mini-now__meta span{ font-size:.74rem; color:var(--muted-2); }
+.mini-now .eq{ margin-top:0; height:18px; flex:0 0 auto; }
+
+.float-card{
+  position:absolute; width:138px; z-index:3;
+  border-radius:16px; overflow:hidden;
+  background:rgba(8,11,24,.9);
+  border:1px solid rgba(77,124,255,.35);
+  box-shadow:0 16px 34px -14px rgba(0,0,0,.85);
+}
+.float-card .img-wrap{ aspect-ratio:1/1; }
+.float-card span{
+  display:block; padding:7px 10px;
+  font-size:.68rem; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--muted); background:rgba(5,7,15,.9);
+}
+.float-card--tl{ top:-14px; left:-26px; transform:rotate(-4deg); animation:floatCard 7s ease-in-out infinite; }
+.float-card--br{ bottom:-14px; right:-26px; transform:rotate(4deg); animation:floatCard 8s ease-in-out infinite reverse; }
+@keyframes floatCard{
+  0%,100%{ translate:0 0; }
+  50%{ translate:0 -10px; }
+}
+
+.live-badge{
+  position:absolute; top:16px; right:16px; z-index:3;
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 13px; border-radius:99px;
+  font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  background:rgba(5,7,15,.82);
+  border:1px solid rgba(255,42,69,.45);
+  color:#fff;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.live-badge .live-dot{
+  width:7px; height:7px; border-radius:50%; background:var(--red);
+  animation:pulse 2s infinite;
+}
+
+.eq{ display:flex; align-items:flex-end; justify-content:center; gap:3px; height:22px; }
+.eq span{
+  width:3px; height:100%; border-radius:2px;
+  background:linear-gradient(180deg,var(--blue-accent),#2A46C9);
+  transform-origin:bottom; animation:eq .9s ease-in-out infinite;
+}
+.eq span:nth-child(4){ background:linear-gradient(180deg,var(--red),var(--red-dark)); }
+.eq span:nth-child(2){ animation-delay:.12s; }
+.eq span:nth-child(3){ animation-delay:.24s; }
+.eq span:nth-child(4){ animation-delay:.36s; }
+.eq span:nth-child(5){ animation-delay:.18s; }
+.eq span:nth-child(6){ animation-delay:.30s; }
+.eq span:nth-child(7){ animation-delay:.06s; }
+@keyframes eq{
+  0%,100%{ transform:scaleY(.28); opacity:.6; }
+  50%{ transform:scaleY(1); opacity:1; }
+}
+.eq--sm{ height:14px; gap:2px; }
+.eq--sm span{ width:2px; }
+
+/* ============================================================
+   7. SEARCH STRIP
+   ============================================================ */
+.search-strip{
+  position:relative; z-index:2;
+  margin-top:58px; padding:28px 32px;
+  border-radius:var(--radius);
+  background:linear-gradient(160deg, rgba(16,28,74,.72), rgba(8,11,24,.9));
+  border:1px solid rgba(77,124,255,.3);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  display:grid;
+  grid-template-columns:1fr minmax(320px, 520px);
+  gap:22px 44px;
+  align-items:center;
+}
+.search-strip__copy h3{ font-size:1.5rem; font-weight:800; }
+.search-strip__copy p{ color:var(--muted); font-size:.92rem; margin-top:6px; }
+
+.search-wrap{ position:relative; }
+
+.search-form{
+  display:flex; align-items:center; gap:8px;
+  padding:6px 6px 6px 18px;
+  border-radius:99px;
+  background:rgba(5,7,15,.62);
+  border:1px solid rgba(77,124,255,.35);
+  transition:border-color .25s, box-shadow .25s;
+}
+.search-form:focus-within{
+  border-color:var(--blue-accent);
+  box-shadow:0 0 0 4px rgba(77,124,255,.15);
+}
+.search-form__icon{ color:var(--muted-2); flex:0 0 auto; }
+.search-form input{
+  flex:1; min-width:0;
+  background:transparent; border:none; outline:none;
+  color:var(--text); font-size:.95rem; font-family:inherit;
+  padding:10px 4px;
+}
+.search-form input::placeholder{ color:var(--muted-2); }
+.search-form input::-webkit-search-cancel-button{ display:none; }
+
+.search-form__clear{
+  width:30px; height:30px; border-radius:50%;
+  display:none; place-items:center;
+  color:var(--muted-2); font-size:.9rem;
+  transition:color .2s, background .2s;
+}
+.search-form__clear:hover{ color:#fff; background:rgba(77,124,255,.15); }
+.search-form__clear.is-visible{ display:grid; }
+
+.search-form__btn{
+  padding:10px 22px; border-radius:99px;
+  background:linear-gradient(135deg,#2A46C9,#16245C);
+  color:#fff; font-weight:600; font-size:.88rem;
+  border:1px solid rgba(77,124,255,.4);
+  transition:transform .25s var(--ease), box-shadow .25s, border-color .25s;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.search-form__btn:hover{
+  transform:translateY(-1px);
+  border-color:rgba(255,42,69,.5);
+  box-shadow:0 8px 20px -8px rgba(42,70,201,.85);
+}
+.search-form__btn .spinner{ width:14px; height:14px; border-width:2px; display:none; }
+.search-form.is-loading .search-form__btn .spinner{ display:inline-block; }
+.search-form.is-loading .search-form__btn span{ display:none; }
+
+/* Search suggestions dropdown */
+.search-suggestions{
+  position:absolute; top:calc(100% + 8px); left:0; right:0;
+  background:rgba(8,11,24,.98);
+  border:1px solid rgba(77,124,255,.35);
+  border-radius:16px;
+  padding:8px;
+  z-index:60;
+  box-shadow:0 24px 48px -16px rgba(0,0,0,.95);
+  max-height:320px; overflow-y:auto;
+  display:none;
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+}
+.search-suggestions.is-open{ display:block; animation:dropIn .2s var(--ease); }
+@keyframes dropIn{ from{ opacity:0; transform:translateY(-6px); } to{ opacity:1; transform:none; } }
+
+.suggestion-label{
+  padding:8px 12px 6px;
+  font-size:.68rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted-2); font-weight:700;
+}
+.suggestion-item{
+  display:flex; align-items:center; gap:11px;
+  padding:9px 12px; border-radius:10px;
+  cursor:pointer;
+  transition:background .18s;
+}
+.suggestion-item:hover{ background:rgba(77,124,255,.12); }
+.suggestion-item img{
+  width:36px; height:36px; border-radius:8px; flex:0 0 auto;
+  border:1px solid rgba(27,47,122,.8);
+}
+.suggestion-item__meta{ flex:1; min-width:0; }
+.suggestion-item__meta b{
+  display:block; font-size:.86rem; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.suggestion-item__meta span{ font-size:.74rem; color:var(--muted-2); }
+.suggestion-item__icon{
+  width:32px; height:32px; border-radius:8px; flex:0 0 auto;
+  display:grid; place-items:center;
+  background:rgba(77,124,255,.12);
+  border:1px solid rgba(77,124,255,.25);
+  color:var(--blue-accent-2); font-size:.8rem;
+}
+
+.search-chips{
+  grid-column:1 / -1;
+  display:flex; flex-wrap:wrap; gap:9px;
+}
+.chip{
+  padding:8px 17px; border-radius:99px;
+  border:1px solid var(--blue-line);
+  background:rgba(16,28,74,.45);
+  font-size:.82rem; font-weight:500; color:var(--muted);
+  transition:all .25s var(--ease);
+  display:inline-flex; align-items:center; gap:7px;
+}
+.chip:hover, .chip.is-active{
+  border-color:var(--blue-accent); color:#fff;
+  background:rgba(77,124,255,.14);
+  transform:translateY(-2px);
+}
+.chip .chip__heart{ color:var(--red); }
+
+/* ============================================================
+   8. MOODS
+   ============================================================ */
+.moods-section{ padding-top:70px; }
+
+.moods-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+}
+
+.mood-card{
+  position:relative; display:block; width:100%; text-align:left;
+  aspect-ratio:4 / 3;
+  border-radius:var(--radius); overflow:hidden;
+  border:1px solid rgba(27,47,122,.55);
+  background:var(--navy);
+  transition:transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+.mood-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(77,124,255,.6);
+  box-shadow:0 18px 38px -20px rgba(0,0,0,.9);
+}
+.mood-card .img-wrap{ position:absolute; inset:0; }
+.mood-card .img-wrap img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+.mood-card:hover .img-wrap img{ transform:scale(1.08); }
+.mood-card::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, rgba(5,7,15,.05) 35%, rgba(5,7,15,.88) 100%);
+}
+.mood-card__body{
+  position:absolute; left:16px; right:16px; bottom:14px; z-index:2;
+  display:flex; align-items:flex-end; justify-content:space-between; gap:10px;
+}
+.mood-card__body b{
+  font-family:'Outfit',sans-serif; font-size:1.1rem; font-weight:700;
+}
+.mood-card__body span{ font-size:.76rem; color:var(--muted); white-space:nowrap; }
+
+.mood-card.is-active{
+  border-color:var(--blue-accent);
+  box-shadow:0 0 0 1px rgba(77,124,255,.5), 0 18px 38px -20px rgba(0,0,0,.9);
+}
+.mood-card.is-active::before{
+  content:'✓';
+  position:absolute; top:12px; right:12px; z-index:3;
+  width:26px; height:26px; border-radius:50%;
+  display:grid; place-items:center;
+  background:var(--red); color:#fff;
+  font-size:.78rem; font-weight:700;
+  box-shadow:0 6px 16px -6px var(--red-glow);
+}
+
+/* ============================================================
+   9. FEATURED MUSIC GALLERY
+   ============================================================ */
+.music-section{
+  background:linear-gradient(180deg, var(--black) 0%, var(--black-soft) 45%, var(--black) 100%);
+  border-top:1px solid rgba(27,47,122,.35);
+  border-bottom:1px solid rgba(27,47,122,.35);
+}
+.music-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:24px; flex-wrap:wrap; margin-bottom:36px;
+}
+.music-head h2{ font-size:clamp(1.9rem,4vw,2.7rem); font-weight:800; margin-top:16px; }
+.music-head p{ color:var(--muted); font-size:.95rem; max-width:420px; }
+
+.music-grid{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:18px;
+}
+
+.music-card{
+  display:flex; flex-direction:column;
+  border-radius:var(--radius); overflow:hidden;
+  background:linear-gradient(160deg, rgba(16,28,74,.55), rgba(8,11,24,.88));
+  border:1px solid rgba(27,47,122,.55);
+  cursor:pointer;
+  transition:transform .3s var(--ease), border-color .3s, box-shadow .3s;
+  position:relative;
+}
+.music-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(77,124,255,.55);
+  box-shadow:0 22px 44px -22px rgba(0,0,0,.85);
+}
+.music-card.is-active{
+  border-color:rgba(77,124,255,.85);
+  box-shadow:0 0 0 1px rgba(77,124,255,.35), 0 22px 44px -22px rgba(0,0,0,.85);
+}
+
+.music-card__media{ position:relative; aspect-ratio:16/10; }
+.music-card__media .img-wrap{ position:absolute; inset:0; }
+.music-card__media .img-wrap img{ width:100%; height:100%; object-fit:cover; }
+.music-card:hover .music-card__media .img-wrap img{ transform:scale(1.08); }
+.music-card__media::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 45%, rgba(5,7,15,.85));
+  pointer-events:none;
+}
+
+.music-card__play{
+  position:absolute; right:14px; bottom:14px; z-index:2;
+  width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center;
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  color:#fff; font-size:.85rem;
+  box-shadow:0 8px 20px -6px var(--red-glow);
+  transition:transform .25s var(--ease), opacity .25s;
+  opacity:0;
+}
+.music-card:hover .music-card__play{ transform:scale(1.1); opacity:1; }
+.music-card.is-active .music-card__play{ opacity:1; }
+
+.music-card__play.is-playing{
+  background:rgba(5,7,15,.9);
+  border:1px solid rgba(77,124,255,.55);
+  box-shadow:0 8px 20px -6px rgba(0,0,0,.8);
+}
+.music-card__play.is-playing .eq{ display:flex; }
+.music-card__play .eq{ display:none; }
+
+.music-card__like{
+  position:absolute; top:12px; right:12px; z-index:2;
+  width:36px; height:36px; border-radius:50%;
+  display:grid; place-items:center;
+  background:rgba(5,7,15,.8);
+  border:1px solid rgba(27,47,122,.8);
+  color:var(--muted);
+  font-size:.9rem;
+  opacity:0;
+  transition:opacity .2s, color .2s, background .2s, transform .2s;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.music-card:hover .music-card__like,
+.music-card__like.is-liked{ opacity:1; }
+.music-card__like:hover{ transform:scale(1.12); color:var(--red); }
+.music-card__like.is-liked{ color:var(--red); border-color:rgba(255,42,69,.55); }
+
+.music-card__body{ padding:16px 18px 18px; }
+.music-card__title{
+  font-size:1rem; font-weight:700;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.music-card__artist{
+  display:block; font-size:.82rem; color:var(--muted-2); margin-top:3px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.music-card__meta{
+  display:flex; align-items:center; justify-content:space-between;
+  margin-top:13px; gap:8px;
+}
+.music-card__dur{ font-size:.78rem; color:var(--muted-2); font-variant-numeric:tabular-nums; }
+
+.badge{
+  display:inline-block; padding:4px 11px; border-radius:99px;
+  font-size:.72rem; font-weight:600;
+  background:rgba(27,47,122,.6); color:#9FB2FF;
+  border:1px solid rgba(27,47,122,.9);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  max-width:140px;
+}
+
+.empty-state{
+  grid-column:1 / -1;
+  padding:54px 20px; text-align:center;
+  color:var(--muted-2); font-size:.95rem;
+  border:1px dashed rgba(27,47,122,.7);
+  border-radius:var(--radius);
+}
+.empty-state b{ display:block; color:var(--text); font-size:1.05rem; margin-bottom:8px; }
+
+/* Skeleton loaders */
+.skeleton-card{
+  border-radius:var(--radius); overflow:hidden;
+  background:linear-gradient(160deg, rgba(16,28,74,.55), rgba(8,11,24,.88));
+  border:1px solid rgba(27,47,122,.55);
+  animation:skeletonPulse 1.5s ease-in-out infinite;
+}
+.skeleton-card__media{ aspect-ratio:16/10; background:rgba(27,47,122,.35); }
+.skeleton-card__body{ padding:16px 18px 20px; }
+.skeleton-line{
+  height:12px; border-radius:6px;
+  background:rgba(27,47,122,.45);
+  margin-bottom:9px;
+}
+.skeleton-line--short{ width:55%; }
+.skeleton-line--tiny{ width:35%; height:10px; }
+@keyframes skeletonPulse{
+  0%,100%{ opacity:.55; }
+  50%{ opacity:1; }
+}
+
+/* Spinner */
+.spinner{
+  width:20px; height:20px;
+  border:2px solid rgba(77,124,255,.25);
+  border-top-color:var(--blue-accent);
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:inline-block;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+.grid-loading{
+  grid-column:1 / -1;
+  display:flex; align-items:center; justify-content:center; gap:12px;
+  padding:40px; color:var(--muted);
+  font-size:.92rem;
+}
+
+/* ============================================================
+   10. ABOUT
+   ============================================================ */
+.about__grid{
+  display:grid; grid-template-columns:1.25fr .75fr; gap:28px; align-items:stretch;
+  margin-bottom:28px;
+}
+
+.about__story{ padding:34px; }
+.about__story p{ color:var(--muted); font-size:1rem; margin-bottom:16px; }
+.about__story p:last-child{ margin-bottom:0; }
+.about__story strong{ color:var(--text); font-weight:600; }
+
+.ceo-card{
+  padding:32px; display:flex; flex-direction:column; align-items:center;
+  text-align:center; justify-content:center; gap:12px;
+  position:relative; overflow:hidden;
+  background:
+    linear-gradient(180deg, rgba(8,11,24,.86), rgba(8,11,24,.95)),
+    url('https://images.unsplash.com/photo-1598653222000-6b7b7a552625?auto=format&fit=crop&w=900&q=80') center/cover;
+  border:1px solid rgba(27,47,122,.65);
+  border-radius:var(--radius);
+}
+.ceo-card::before{
+  content:''; position:absolute; top:-60px; right:-60px;
+  width:190px; height:190px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,42,69,.18), transparent 70%);
+}
+.ceo-card__avatar{
+  width:96px; height:96px; border-radius:50%;
+  display:grid; place-items:center;
+  font-family:'Outfit',sans-serif; font-size:2rem; font-weight:800; color:#fff;
+  background:linear-gradient(135deg,#2A46C9,#16245C);
+  box-shadow:0 0 0 3px rgba(255,42,69,.45), 0 0 40px -10px rgba(77,124,255,.6);
+  position:relative; z-index:1;
+}
+.ceo-card h3{ font-size:1.3rem; font-weight:800; position:relative; z-index:1; }
+.ceo-card__role{
+  font-size:.8rem; color:var(--muted-2); letter-spacing:.08em;
+  text-transform:uppercase; font-weight:600; position:relative; z-index:1;
+}
+.ceo-card__quote{
+  font-size:.9rem; color:var(--muted); font-style:italic;
+  max-width:280px; position:relative; z-index:1;
+}
+
+.about-collage{
+  display:grid; grid-template-columns:1.2fr .9fr 1.1fr; gap:16px;
+  margin-bottom:28px;
+}
+.collage-item{
+  position:relative; height:230px; border-radius:var(--radius);
+  overflow:hidden; border:1px solid rgba(27,47,122,.6);
+  box-shadow:0 16px 36px -22px rgba(0,0,0,.9);
+}
+.collage-item .img-wrap{ position:absolute; inset:0; }
+.collage-item .img-wrap img{ width:100%; height:100%; object-fit:cover; transition:transform .6s var(--ease); }
+.collage-item:hover .img-wrap img{ transform:scale(1.06); }
+.collage-item::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 45%, rgba(5,7,15,.88));
+}
+.collage-item span{
+  position:absolute; left:16px; bottom:14px; z-index:2;
+  font-size:.78rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+  color:#fff;
+}
+
+.values{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.value{
+  padding:26px; border-radius:var(--radius);
+  background:linear-gradient(160deg, rgba(16,28,74,.65), rgba(8,11,24,.8));
+  border:1px solid rgba(27,47,122,.55);
+  transition:transform .3s var(--ease), border-color .3s;
+}
+.value:hover{ transform:translateY(-4px); border-color:rgba(77,124,255,.55); }
+.value__icon{
+  width:46px; height:46px; border-radius:12px;
+  display:grid; place-items:center; font-size:1.15rem;
+  background:rgba(77,124,255,.12);
+  border:1px solid rgba(77,124,255,.3);
+  margin-bottom:16px;
+}
+.value h4{ font-size:1.05rem; font-weight:700; margin-bottom:8px; }
+.value p{ font-size:.9rem; color:var(--muted); }
+
+/* ============================================================
+   11. DASHBOARD
+   ============================================================ */
+.dashboard{
+  background:linear-gradient(180deg, var(--black) 0%, var(--black-soft) 40%, var(--black) 100%);
+  border-top:1px solid rgba(27,47,122,.35);
+}
+
+.dash{
+  display:grid; grid-template-columns:250px minmax(0,1fr); gap:18px; align-items:start;
+}
+
+.dash__side{
+  position:sticky; top:96px;
+  padding:14px; display:flex; flex-direction:column; gap:12px;
+}
+.dash__admin{
+  display:flex; align-items:center; gap:11px;
+  padding:8px 10px 14px;
+  border-bottom:1px solid rgba(27,47,122,.5);
+}
+.dash__avatar{
+  width:42px; height:42px; border-radius:50%; flex:0 0 auto;
+  display:grid; place-items:center; font-weight:800; color:#fff;
+  background:linear-gradient(135deg,#2A46C9,#16245C);
+  box-shadow:0 0 0 2px rgba(255,42,69,.4);
+}
+.dash__admin b{ display:block; font-size:.92rem; }
+.dash__admin span{ font-size:.74rem; color:var(--muted-2); }
+
+.dash-nav{ display:flex; flex-direction:column; gap:4px; }
+.dash-nav button{
+  display:flex; align-items:center; gap:10px; width:100%;
+  padding:11px 14px; border-radius:12px;
+  color:var(--muted); font-size:.9rem; font-weight:500; text-align:left;
+  border:1px solid transparent;
+  transition:background .2s, color .2s, border-color .2s;
+}
+.dash-nav button:hover{ background:rgba(77,124,255,.1); color:#fff; }
+.dash-nav button.is-active{
+  background:linear-gradient(135deg, rgba(42,70,201,.35), rgba(22,36,92,.3));
+  border-color:rgba(77,124,255,.4);
+  color:#fff;
+  box-shadow:inset 3px 0 0 var(--red);
+}
+.dash-nav__icon{ font-size:1rem; width:20px; text-align:center; }
+
+.dash__main{ min-width:0; }
+.dash-panel{ display:none; }
+.dash-panel.is-active{ display:block; animation:panelIn .35s var(--ease); }
+@keyframes panelIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+.dash-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+.dstat{
+  padding:20px; border-radius:var(--radius);
+  background:linear-gradient(160deg, rgba(16,28,74,.65), rgba(8,11,24,.85));
+  border:1px solid rgba(27,47,122,.55);
+  position:relative; overflow:hidden;
+  transition:transform .3s var(--ease), border-color .3s;
+}
+.dstat:hover{ transform:translateY(-3px); border-color:rgba(77,124,255,.55); }
+.dstat::after{
+  content:''; position:absolute; top:0; left:0; width:100%; height:2px;
+  background:linear-gradient(90deg,var(--blue-accent),transparent);
+}
+.dstat__icon{
+  width:38px; height:38px; border-radius:11px; display:grid; place-items:center;
+  background:rgba(77,124,255,.12); border:1px solid rgba(77,124,255,.3);
+  margin-bottom:12px; font-size:.95rem;
+}
+.dstat__value{ font-family:'Outfit',sans-serif; font-size:1.7rem; font-weight:800; line-height:1; }
+.dstat__label{ font-size:.8rem; color:var(--muted-2); margin-top:6px; }
+
+.dash-cols{ display:grid; grid-template-columns:1.5fr 1fr; gap:16px; margin-bottom:16px; }
+
+.dpanel{ padding:24px; border-radius:var(--radius); }
+.dpanel__head{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  margin-bottom:20px; flex-wrap:wrap;
+}
+.dpanel__head h3{ font-size:1.1rem; font-weight:700; }
+.dpanel__head span{ font-size:.8rem; color:var(--muted-2); }
+
+.chart{ display:flex; align-items:flex-end; gap:8px; height:170px; margin-bottom:22px; }
+.chart__bar{
+  flex:1; border-radius:7px 7px 4px 4px;
+  background:linear-gradient(180deg,var(--blue-accent),rgba(77,124,255,.12));
+  height:var(--h,40%);
+  position:relative; transform-origin:bottom;
+  transform:scaleY(0);
+  animation:barIn .9s var(--ease) forwards;
+  transition:filter .3s;
+}
+.chart__bar:nth-child(12){ background:linear-gradient(180deg,var(--red),rgba(255,42,69,.18)); }
+.chart__bar:hover{ filter:brightness(1.35); }
+.chart__bar::after{
+  content:attr(data-label);
+  position:absolute; bottom:-22px; left:50%; transform:translateX(-50%);
+  font-size:.66rem; color:var(--muted-2);
+}
+@keyframes barIn{ to{ transform:scaleY(1); } }
+
+.top-tracks li{
+  display:flex; align-items:center; gap:12px;
+  padding:10px 0; border-bottom:1px solid rgba(27,47,122,.35);
+}
+.top-tracks li:last-child{ border-bottom:none; }
+.top-tracks .rank{
+  width:16px; font-size:.78rem; color:var(--muted-2);
+  font-variant-numeric:tabular-nums;
+}
+.top-tracks .thumb{
+  width:44px; height:44px; border-radius:10px; flex:0 0 auto;
+  border:1px solid rgba(27,47,122,.8);
+}
+.top-tracks .meta{ flex:1; min-width:0; }
+.top-tracks .meta b{
+  display:block; font-size:.9rem;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.top-tracks .meta span{ font-size:.76rem; color:var(--muted-2); }
+.top-tracks .plays{ font-size:.82rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+.activity li{
+  display:flex; align-items:center; gap:12px;
+  padding:11px 0; border-bottom:1px solid rgba(27,47,122,.35);
+  font-size:.88rem;
+}
+.activity li:last-child{ border-bottom:none; }
+.activity__dot{
+  width:8px; height:8px; border-radius:50%; flex:0 0 auto;
+  background:var(--blue-accent); box-shadow:0 0 10px var(--blue-glow);
+}
+.activity__dot--blue{ background:var(--blue-accent-2); box-shadow:0 0 10px rgba(122,155,255,.6); }
+.activity__dot--green{ background:var(--green); box-shadow:0 0 10px rgba(56,211,159,.6); }
+.activity__dot--red{ background:var(--red); box-shadow:0 0 10px var(--red-glow); }
+.activity time{ margin-left:auto; font-size:.74rem; color:var(--muted-2); white-space:nowrap; }
+
+/* Data table */
+.dtable{ width:100%; border-collapse:collapse; min-width:660px; }
+.dtable th{
+  text-align:left; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted-2); font-weight:600; padding:0 12px 12px; white-space:nowrap;
+}
+.dtable td{
+  padding:11px 12px; border-top:1px solid rgba(27,47,122,.35);
+  vertical-align:middle;
+}
+.dtable tbody tr{ transition:background .2s; }
+.dtable tbody tr:hover{ background:rgba(77,124,255,.06); }
+.thumb{
+  position:relative; overflow:hidden; flex:0 0 auto;
+  width:46px; height:46px; border-radius:10px;
+  border:1px solid rgba(27,47,122,.8);
+  background:linear-gradient(135deg,#101C4A,#05070F);
+}
+.thumb img{ width:100%; height:100%; object-fit:cover; }
+.title-cell b{ display:block; font-size:.9rem; font-weight:600; }
+.title-cell span{ font-size:.76rem; color:var(--muted-2); }
+
+.cat-badge{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:4px 11px; border-radius:99px;
+  font-size:.72rem; font-weight:600;
+  background:rgba(27,47,122,.6); color:#9FB2FF;
+  border:1px solid rgba(27,47,122,.9);
+  white-space:nowrap;
+}
+.cat-dot{
+  width:8px; height:8px; border-radius:50%; display:inline-block;
+  flex:0 0 auto;
+}
+
+.row-actions{ display:flex; gap:8px; }
+.icon-btn{
+  width:34px; height:34px; border-radius:10px;
+  display:grid; place-items:center;
+  border:1px solid var(--blue-line);
+  background:rgba(16,28,74,.4);
+  color:var(--muted);
+  font-size:.85rem;
+  transition:all .2s;
+}
+.icon-btn:hover{ color:#fff; border-color:var(--blue-accent); background:rgba(77,124,255,.14); }
+.icon-btn--danger:hover{ border-color:rgba(255,42,69,.6); background:rgba(255,42,69,.12); color:#FF8A9A; }
+
+.table-empty{ padding:34px 12px; text-align:center; color:var(--muted-2); font-size:.9rem; }
+
+.cat-list{ display:flex; flex-direction:column; gap:10px; }
+.cat-row{
+  display:flex; align-items:center; gap:14px;
+  padding:14px 16px; border-radius:14px;
+  background:rgba(16,28,74,.4);
+  border:1px solid rgba(27,47,122,.5);
+}
+.cat-row__dot{
+  width:14px; height:14px; border-radius:50%; flex:0 0 auto;
+  box-shadow:0 0 14px -2px currentColor;
+}
+.cat-row__name{ font-weight:600; font-size:.94rem; flex:1; }
+.cat-row__count{ font-size:.78rem; color:var(--muted-2); white-space:nowrap; }
+
+.dropzone{
+  display:flex; flex-direction:column; align-items:center; gap:6px;
+  text-align:center;
+  padding:34px 20px; border-radius:16px;
+  border:1.5px dashed rgba(77,124,255,.45);
+  background:rgba(16,28,74,.25);
+  color:var(--muted);
+  cursor:pointer;
+  transition:all .25s;
+  margin-bottom:18px;
+}
+.dropzone:hover, .dropzone.is-drag{
+  border-color:var(--blue-accent);
+  background:rgba(77,124,255,.08);
+  color:var(--text);
+}
+.dropzone__icon{ font-size:1.4rem; }
+.dropzone b{ font-size:.95rem; color:var(--text); }
+.dropzone span{ font-size:.8rem; color:var(--muted-2); }
+
+.media-grid{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(140px,1fr)); gap:12px;
+}
+.media-item{
+  position:relative; border-radius:12px; overflow:hidden;
+  border:1px solid rgba(27,47,122,.6);
+  background:linear-gradient(135deg,#101C4A,#05070F);
+  aspect-ratio:1/1;
+}
+.media-item img{ width:100%; height:100%; object-fit:cover; }
+.media-item__name{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:7px 9px; font-size:.68rem;
+  background:rgba(5,7,15,.82); color:var(--muted);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.media-item__del{
+  position:absolute; top:8px; right:8px;
+  width:28px; height:28px; border-radius:50%;
+  display:grid; place-items:center;
+  background:rgba(5,7,15,.8);
+  border:1px solid rgba(255,42,69,.5);
+  color:#FF8A9A; font-size:.72rem;
+  transition:background .2s, color .2s;
+}
+.media-item__del:hover{ background:rgba(255,42,69,.3); color:#fff; }
+.media-empty{
+  padding:26px; text-align:center; color:var(--muted-2); font-size:.86rem;
+  border:1px dashed rgba(27,47,122,.7); border-radius:12px;
+}
+
+.form-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.form-grid__full{ grid-column:1 / -1; }
+.field{ display:flex; flex-direction:column; gap:7px; }
+.field label{
+  font-size:.74rem; font-weight:600; letter-spacing:.05em;
+  text-transform:uppercase; color:var(--muted-2);
+}
+.field input, .field select, .field textarea{
+  width:100%;
+  background:rgba(5,7,15,.62);
+  border:1px solid var(--blue-line);
+  border-radius:12px;
+  color:var(--text);
+  font-family:inherit; font-size:.92rem;
+  padding:11px 13px;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.field textarea{ resize:vertical; min-height:90px; }
+.field input:focus, .field select:focus, .field textarea:focus{
+  border-color:var(--blue-accent);
+  box-shadow:0 0 0 3px rgba(77,124,255,.15);
+}
+.field input::placeholder, .field textarea::placeholder{ color:var(--muted-2); }
+.field select option{ background:#0B1437; color:#EEF1FA; }
+
+.content-actions{ margin-top:20px; display:flex; justify-content:flex-end; }
+
+.swatches{ display:flex; gap:10px; flex-wrap:wrap; }
+.swatch{
+  width:30px; height:30px; border-radius:50%;
+  border:2px solid transparent;
+  transition:transform .2s, border-color .2s, box-shadow .2s;
+}
+.swatch:hover{ transform:scale(1.12); }
+.swatch.is-selected{
+  border-color:#fff;
+  box-shadow:0 0 0 3px rgba(77,124,255,.35);
+}
+
+/* ============================================================
+   12. MODALS
+   ============================================================ */
+.modal{
+  position:fixed; inset:0; z-index:1000;
+  display:grid; place-items:center;
+  padding:18px;
+  background:rgba(2,4,10,.72);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  opacity:0; pointer-events:none;
+  transition:opacity .25s;
+}
+.modal.is-open{ opacity:1; pointer-events:auto; }
+
+.modal__card{
+  width:100%; max-width:600px; max-height:90vh; overflow:auto;
+  padding:26px; border-radius:20px;
+  background:linear-gradient(160deg, rgba(16,28,74,.92), rgba(8,11,24,.96));
+  border:1px solid rgba(77,124,255,.35);
+  box-shadow:var(--shadow);
+  transform:translateY(12px) scale(.98);
+  transition:transform .25s var(--ease);
+}
+.modal.is-open .modal__card{ transform:none; }
+.modal__card--sm{ max-width:420px; }
+
+.modal__head{
+  display:flex; align-items:center; justify-content:space-between; gap:14px;
+  margin-bottom:18px;
+}
+.modal__head h3{ font-size:1.15rem; font-weight:800; }
+.modal__close{
+  width:36px; height:36px; border-radius:10px;
+  display:grid; place-items:center;
+  border:1px solid var(--blue-line);
+  background:rgba(16,28,74,.4);
+  color:var(--muted);
+  transition:all .2s;
+}
+.modal__close:hover{ color:#fff; border-color:var(--blue-accent); }
+
+.modal__actions{
+  display:flex; justify-content:flex-end; gap:10px;
+  margin-top:22px; flex-wrap:wrap;
+}
+.confirm-text{ color:var(--muted); font-size:.92rem; }
+
+/* ============================================================
+   13. TOASTS
+   ============================================================ */
+.toasts{
+  position:fixed; left:50%; bottom:112px; transform:translateX(-50%);
+  z-index:1100;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  pointer-events:none;
+  width:min(92vw, 440px);
+}
+.toast{
+  padding:11px 18px; border-radius:99px;
+  font-size:.86rem; font-weight:500;
+  background:rgba(8,11,24,.96);
+  border:1px solid rgba(77,124,255,.45);
+  color:var(--text);
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.9);
+  animation:toastIn .3s var(--ease);
+  max-width:100%; text-align:center;
+}
+.toast--ok{ border-color:rgba(56,211,159,.55); }
+.toast--warn{ border-color:rgba(255,42,69,.6); }
+.toast.is-out{ opacity:0; transform:translateY(6px); transition:all .3s; }
+@keyframes toastIn{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+.footer{
+  border-top:1px solid rgba(27,47,122,.4);
+  padding:56px 0 30px;
+  background:var(--black-soft);
+}
+.footer__grid{
+  display:grid; grid-template-columns:1.6fr 1fr 1fr; gap:38px; margin-bottom:44px;
+}
+.footer__about p{ color:var(--muted); font-size:.9rem; margin-top:15px; max-width:320px; }
+.footer h5{
+  font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted-2); margin-bottom:16px; font-weight:700;
+}
+.footer li a{
+  display:block; padding:5px 0; font-size:.9rem; color:var(--muted);
+  transition:color .2s, transform .2s;
+}
+.footer li a:hover{ color:var(--blue-accent-2); transform:translateX(4px); }
+.footer__bottom{
+  padding-top:24px; border-top:1px solid rgba(27,47,122,.35);
+  display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  font-size:.82rem; color:var(--muted-2);
+}
+.footer__bottom em{ color:var(--red); font-style:normal; font-weight:600; }
+.footer__api{
+  font-size:.74rem; color:var(--muted-2);
+  display:inline-flex; align-items:center; gap:6px;
+}
+.footer__api b{ color:var(--blue-accent-2); font-weight:600; }
+
+/* ============================================================
+   15. FIXED PLAYER BAR
+   ============================================================ */
+.player{
+  position:fixed; bottom:0; left:0; right:0; z-index:950;
+  background:rgba(8,11,24,.94);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  border-top:1px solid rgba(27,47,122,.7);
+  padding:12px 0;
+}
+.player__inner{
+  display:grid; grid-template-columns:auto 1fr auto; gap:20px; align-items:center;
+}
+.player__now{ display:flex; align-items:center; gap:13px; min-width:0; }
+.player__cover{
+  width:46px; height:46px; border-radius:10px; flex:0 0 auto;
+  border:1px solid rgba(27,47,122,.8);
+  overflow:hidden;
+}
+.player__cover img{ width:100%; height:100%; object-fit:cover; }
+.player__meta{ min-width:0; }
+.player__meta b{
+  display:block; font-size:.9rem; font-weight:600;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.player__meta span{ font-size:.78rem; color:var(--muted-2); }
+
+.player__center{ display:flex; flex-direction:column; gap:8px; align-items:center; width:100%; }
+.player__controls{ display:flex; align-items:center; gap:10px; }
+.ctrl{
+  width:36px; height:36px; border-radius:50%;
+  display:grid; place-items:center;
+  color:var(--muted); transition:color .22s, background .22s, transform .22s;
+  font-size:.9rem;
+}
+.ctrl:hover{ color:#fff; background:rgba(77,124,255,.14); transform:scale(1.08); }
+.ctrl--sm{ width:32px; height:32px; font-size:.78rem; }
+.ctrl--active{ color:var(--blue-accent); background:rgba(77,124,255,.14); }
+.ctrl--play{
+  width:46px; height:46px;
+  background:linear-gradient(135deg,var(--red),var(--red-dark));
+  color:#fff;
+  box-shadow:0 8px 22px -6px var(--red-glow);
+  font-size:1rem;
+}
+.ctrl--play:hover{ background:linear-gradient(135deg,#FF4B62,var(--red)); }
+.ctrl--play.is-loading{ pointer-events:none; }
+.ctrl--play.is-loading::after{
+  content:'';
+  width:18px; height:18px;
+  border:2px solid rgba(255,255,255,.4);
+  border-top-color:#fff;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  position:absolute;
+}
+.ctrl--play{ position:relative; }
+
+.player__progress{
+  display:flex; align-items:center; gap:11px; width:100%; max-width:520px;
+  font-size:.72rem; color:var(--muted-2); font-variant-numeric:tabular-nums;
+}
+.bar{
+  flex:1; height:5px; border-radius:99px;
+  background:rgba(27,47,122,.7);
+  position:relative; cursor:pointer;
+  transition:height .15s;
+}
+.bar:hover{ height:7px; }
+.bar__fill{
+  height:100%; width:0%; border-radius:99px;
+  background:linear-gradient(90deg,#2A46C9,var(--blue-accent));
+  transition:width .12s linear;
+  position:relative;
+}
+.bar__fill::after{
+  content:'';
+  position:absolute; right:-5px; top:50%; transform:translateY(-50%);
+  width:12px; height:12px; border-radius:50%;
+  background:#fff;
+  box-shadow:0 0 8px var(--blue-glow);
+  opacity:0;
+  transition:opacity .2s;
+}
+.bar:hover .bar__fill::after{ opacity:1; }
+
+.player__right{ display:flex; align-items:center; gap:10px; }
+.volume-bar{
+  width:88px; height:5px; border-radius:99px;
+  background:rgba(27,47,122,.7); position:relative; cursor:pointer;
+}
+.volume-bar__fill{
+  height:100%; width:70%; border-radius:99px;
+  background:linear-gradient(90deg,#2A46C9,var(--blue-accent));
+}
+
+/* ============================================================
+   16. BACK-TO-TOP
+   ============================================================ */
+.to-top{
+  position:fixed; right:22px; bottom:112px; z-index:940;
+  width:48px; height:48px; border-radius:50%;
+  display:grid; place-items:center;
+  background:rgba(8,11,24,.85);
+  border:1px solid rgba(77,124,255,.4);
+  color:#fff; font-size:1.1rem;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  opacity:0; pointer-events:none; transform:translateY(8px);
+  transition:opacity .3s, transform .3s, border-color .3s, background .3s;
+  box-shadow:0 10px 26px -12px rgba(0,0,0,.8);
+}
+.to-top.is-visible{ opacity:1; pointer-events:auto; transform:none; }
+.to-top:hover{ border-color:rgba(255,42,69,.55); background:rgba(16,28,74,.9); }
+
+/* ============================================================
+   17. RESPONSIVE
+   ============================================================ */
+@media (max-width:1024px){
+  .hero__inner{ grid-template-columns:1fr; gap:44px; }
+  .hero__visual{ max-width:460px; }
+  .search-strip{ grid-template-columns:1fr; }
+  .moods-grid{ grid-template-columns:repeat(2,1fr); }
+  .music-grid{ grid-template-columns:repeat(2,1fr); }
+  .about__grid{ grid-template-columns:1fr; }
+  .about-collage{ grid-template-columns:1fr 1fr; }
+  .about-collage .collage-item:first-child{ grid-column:1 / -1; height:260px; }
+  .footer__grid{ grid-template-columns:1fr 1fr; gap:30px; }
+
+  .dash-stats{ grid-template-columns:repeat(2,1fr); }
+  .dash-cols{ grid-template-columns:1fr; }
+}
+
+@media (max-width:820px){
+  .nav__links{
+    position:fixed; top:74px; left:0; right:0;
+    flex-direction:column; align-items:stretch; gap:4px;
+    padding:16px 22px 24px;
+    background:rgba(5,7,15,.97);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid rgba(27,47,122,.6);
+    transform:translateY(-14px);
+    opacity:0; pointer-events:none;
+    transition:opacity .28s var(--ease), transform .28s var(--ease);
+  }
+  .nav__links.is-open{ opacity:1; transform:none; pointer-events:auto; }
+  .nav__links a{ padding:13px 16px; font-size:1rem; }
+  .nav__cta-link{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    margin-top:8px; padding:13px 16px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#2A46C9,#16245C);
+    border:1px solid rgba(77,124,255,.4);
+    color:#fff; font-weight:600;
+  }
+  .nav__actions{ display:none; }
+  .burger{ display:flex; }
+
+  .section{ padding:70px 0; }
+  .hero{ padding:116px 0 56px; }
+  .search-strip{ padding:24px 22px; margin-top:44px; }
+
+  .float-card{ width:118px; }
+  .float-card--tl{ left:-10px; top:-10px; }
+  .float-card--br{ right:-10px; bottom:-10px; }
+
+  .player{ padding:10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .player__inner{ grid-template-columns:1fr auto; gap:10px 14px; }
+  .player__center{ grid-column:1 / -1; order:3; gap:6px; }
+  .player__right{ display:none; }
+  .player__progress{ max-width:none; }
+  body{ padding-bottom:136px; }
+
+  .to-top{ bottom:148px; }
+}
+
+@media (max-width:960px){
+  .dash{ grid-template-columns:1fr; }
+  .dash__side{ position:static; }
+  .dash__admin{ display:none; }
+  .dash-nav{
+    flex-direction:row; overflow-x:auto; padding-bottom:4px;
+    scrollbar-width:thin;
+  }
+  .dash-nav button{ width:auto; white-space:nowrap; }
+  .dash-nav button.is-active{
+    box-shadow:inset 0 -3px 0 var(--red);
+  }
+}
+
+@media (max-width:600px){
+  .hero__stats{ gap:24px; }
+  .moods-grid{ grid-template-columns:repeat(2,1fr); gap:12px; }
+  .mood-card__body b{ font-size:.95rem; }
+  .music-grid{ grid-template-columns:1fr; }
+  .values{ grid-template-columns:1fr; }
+  .about-collage{ grid-template-columns:1fr; }
+  .about-collage .collage-item:first-child{ height:220px; }
+  .collage-item{ height:200px; }
+  .footer__grid{ grid-template-columns:1fr; }
+
+  .float-card{ width:96px; }
+  .float-card span{ font-size:.6rem; padding:6px 8px; }
+  .float-card--tl{ left:-4px; top:-8px; }
+  .float-card--br{ right:-4px; bottom:-8px; }
+
+  .search-form{ padding:6px 6px 6px 14px; }
+  .search-form__btn{ padding:9px 15px; font-size:.82rem; }
+  .mini-now{ left:10px; right:10px; bottom:10px; padding:9px 10px; }
+  .mini-now__cover{ width:36px; height:36px; }
+  .mini-now__meta b{ font-size:.78rem; }
+
+  .to-top{ right:16px; bottom:148px; width:44px; height:44px; }
+
+  .dash-stats{ grid-template-columns:1fr 1fr; gap:10px; }
+  .dstat{ padding:16px; }
+  .dstat__value{ font-size:1.4rem; }
+  .form-grid{ grid-template-columns:1fr; }
+  .dpanel{ padding:18px; }
+  .modal__card{ padding:20px; }
+
+  .player__controls{ gap:6px; }
+  .ctrl{ width:32px; height:32px; font-size:.82rem; }
+  .ctrl--play{ width:42px; height:42px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+  }
+  html{ scroll-behavior:auto; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ============================================================
+     NAVIGATION
+     ============================================================ -->
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+
+    <a class="brand" href="#home">
+      <span class="brand__mark">▶</span>
+      <span class="brand__text">OUDIO <em>MACK</em></span>
+    </a>
+
+    <nav class="nav__links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#dashboard">Dashboard</a>
+      <a class="nav__cta-link" href="#music">▶ Listen Now</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#music">▶ Listen Now</a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+</header>
+
+
+<!-- ============================================================
+     HOME
+     ============================================================ -->
+<section class="hero" id="home">
+  <div class="glow glow--1"></div>
+  <div class="glow glow--2"></div>
+
+  <div class="container hero__inner">
+
+    <div class="hero__copy">
+      <span class="pill"><span class="dot"></span> Powered by Deezer</span>
+
+      <h1>
+        <span id="heroTitle1">Feel the <span class="grad">beat</span>.</span><br />
+        <span id="heroTitle2"><span class="grad">Own the sound</span><span class="red-dot">.</span></span>
+      </h1>
+
+      <p class="tagline" id="heroTagline">Music for a better mood</p>
+
+      <p class="hero__desc" id="heroDesc">
+        OUDIO MACK is a modern music home for artists, producers and listeners.
+        Search millions of tracks, stream 30-second previews and experience
+        music in a clean, beautiful space built for the way you listen.
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn btn--primary btn--lg" href="#music">▶ Start Listening</a>
+        <a class="btn btn--outline btn--lg" href="#about">Our Story</a>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero__stat"><b id="stat1Val">90M+</b><span id="stat1Label">TRACKS ON DEEZER</span></div>
+        <div class="hero__stat"><b id="stat2Val">30s</b><span id="stat2Label">INSTANT PREVIEWS</span></div>
+        <div class="hero__stat"><b id="stat3Val">4.9★</b><span id="stat3Label">USER RATING</span></div>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+
+      <div class="visual-main">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1000&q=80"
+               alt="DJ mixing music on a console" onerror="this.style.display='none'" />
+        </div>
+
+        <span class="live-badge"><span class="live-dot"></span> Live now</span>
+
+        <div class="mini-now">
+          <div class="mini-now__cover img-wrap" id="miniNowCover"></div>
+          <div class="mini-now__meta">
+            <b id="miniNowTitle">Tap a track to play</b>
+            <span id="miniNowArtist">Deezer · 30s previews</span>
+          </div>
+          <div class="eq">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-card float-card--tl">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=500&q=80"
+               alt="Headphones in a studio" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <span>Studio Sound</span>
+      </div>
+
+      <div class="float-card float-card--br">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=500&q=80"
+               alt="Powerful speakers" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <span>Live Energy</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- SEARCH STRIP -->
+  <div class="container">
+    <div class="search-strip reveal">
+
+      <div class="search-strip__copy">
+        <span class="pill"><span class="dot"></span> Search</span>
+        <h3 style="margin-top:12px;">Find your next <span class="grad">favorite sound</span><span class="red-dot">.</span></h3>
+        <p>Every search hits the Deezer catalogue — over 90 million tracks.</p>
+      </div>
+
+      <div class="search-wrap">
+        <form class="search-form" id="searchForm" role="search" autocomplete="off">
+          <svg class="search-form__icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search tracks, artists, genres..."
+                 aria-label="Search music" autocomplete="off" />
+          <button type="button" class="search-form__clear" id="searchClear" aria-label="Clear search">✕</button>
+          <button class="search-form__btn" type="submit">
+            <span>Search</span>
+            <span class="spinner"></span>
+          </button>
+        </form>
+        <div class="search-suggestions" id="searchSuggestions"></div>
+      </div>
+
+      <div class="search-chips" id="searchChips"></div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     MOODS
+     ============================================================ -->
+<section class="section moods-section" id="moods">
+  <div class="container">
+
+    <div class="music-head reveal">
+      <div>
+        <span class="pill"><span class="dot"></span> Playlists</span>
+        <h2>Browse by <span class="grad">Mood</span></h2>
+      </div>
+      <p>Pick a mood — the gallery instantly updates with matching tracks from Deezer.</p>
+    </div>
+
+    <div class="moods-grid reveal" id="moodsGrid">
+
+      <button class="mood-card" data-mood="chill" type="button">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80"
+               alt="Chill mood" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <div class="mood-card__body">
+          <b>Chill</b>
+          <span>Relax & unwind</span>
+        </div>
+      </button>
+
+      <button class="mood-card" data-mood="energy" type="button">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=800&q=80"
+               alt="Energy mood" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <div class="mood-card__body">
+          <b>Energy</b>
+          <span>Workout & dance</span>
+        </div>
+      </button>
+
+      <button class="mood-card" data-mood="focus" type="button">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=800&q=80"
+               alt="Focus mood" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <div class="mood-card__body">
+          <b>Focus</b>
+          <span>Study & work</span>
+        </div>
+      </button>
+
+      <button class="mood-card" data-mood="night" type="button">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80"
+               alt="Night mood" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <div class="mood-card__body">
+          <b>Night</b>
+          <span>After dark</span>
+        </div>
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FEATURED MUSIC GALLERY
+     ============================================================ -->
+<section class="section music-section" id="music">
+  <div class="container">
+
+    <div class="music-head reveal">
+      <div>
+        <span class="pill"><span class="dot"></span> Featured</span>
+        <h2 id="musicTitle">Trending <span class="grad">Sounds</span></h2>
+      </div>
+      <p id="musicSubtitle">Top tracks right now on Deezer. Click any card to play the 30-second preview.</p>
+    </div>
+
+    <div class="music-grid reveal" id="musicGrid"></div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ABOUT
+     ============================================================ -->
+<section class="section about" id="about">
+  <div class="container">
+
+    <div class="section__head reveal">
+      <span class="pill"><span class="dot"></span> Our Story</span>
+      <h2>About <span class="grad">OUDIO MACK</span></h2>
+      <p>A modern home for music — built by artists, for artists.</p>
+    </div>
+
+    <div class="about__grid reveal">
+
+      <div class="about__story glass" id="aboutStory">
+        <p>
+          <strong>OUDIO MACK</strong> was founded with one simple idea: music deserves a
+          platform that respects both the creator and the listener. We pair beautiful
+          design with a smooth listening experience so you can focus on what matters —
+          the sound.
+        </p>
+        <p>
+          From independent producers to established labels, thousands of artists use
+          OUDIO MACK to share tracks and connect with a global audience. Our promise is
+          simple: <strong>great music, beautifully presented</strong>.
+        </p>
+        <p>
+          We are proud to be a <strong>creator-first platform</strong> — transparent,
+          fair and always evolving.
+        </p>
+      </div>
+
+      <div class="ceo-card">
+        <div class="ceo-card__avatar" id="ceoAvatar">I</div>
+        <h3 id="ceoName">INNOCENT</h3>
+        <span class="ceo-card__role" id="ceoRole">Founder &amp; CEO</span>
+        <p class="ceo-card__quote" id="ceoQuote">
+          “Great music deserves a great stage. OUDIO MACK is that stage.”
+        </p>
+      </div>
+
+    </div>
+
+    <div class="about-collage reveal">
+      <div class="collage-item">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=900&q=80"
+               alt="Professional studio microphone" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <span>Our Studio</span>
+      </div>
+
+      <div class="collage-item">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?auto=format&fit=crop&w=900&q=80"
+               alt="Artist recording in a studio" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <span>Live Sessions</span>
+      </div>
+
+      <div class="collage-item">
+        <div class="img-wrap">
+          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=900&q=80"
+               alt="Crowd enjoying a live concert" loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <span>On Stage</span>
+      </div>
+    </div>
+
+    <div class="values reveal">
+      <div class="value">
+        <div class="value__icon">🎧</div>
+        <h4>Premium Quality</h4>
+        <p>Crystal-clear streaming and a polished experience on every device.</p>
+      </div>
+      <div class="value">
+        <div class="value__icon">⚡</div>
+        <h4>Artist First</h4>
+        <p>Fair payouts, transparent stats and tools that help you grow.</p>
+      </div>
+      <div class="value">
+        <div class="value__icon">🌍</div>
+        <h4>Global Reach</h4>
+        <p>Share your sound with listeners around the world in seconds.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     DASHBOARD
+     ============================================================ -->
+<section class="section dashboard" id="dashboard">
+  <div class="container">
+
+    <div class="section__head reveal">
+      <span class="pill"><span class="dot"></span> Admin</span>
+      <h2>Music <span class="grad">Dashboard</span></h2>
+      <p>Track your listening history, manage favourites, categories, media and website content.</p>
+    </div>
+
+    <div class="dash">
+
+      <aside class="dash__side glass">
+
+        <div class="dash__admin">
+          <span class="dash__avatar" id="dashAvatar">I</span>
+          <div>
+            <b id="dashAdminName">INNOCENT</b>
+            <span>CEO · Administrator</span>
+          </div>
+        </div>
+
+        <nav class="dash-nav" id="dashNav">
+          <button class="is-active" data-tab="overview" type="button">
+            <span class="dash-nav__icon">📊</span> Overview
+          </button>
+          <button data-tab="history" type="button">
+            <span class="dash-nav__icon">🕒</span> History
+          </button>
+          <button data-tab="categories" type="button">
+            <span class="dash-nav__icon">🏷️</span> Categories
+          </button>
+          <button data-tab="media" type="button">
+            <span class="dash-nav__icon">🖼️</span> Media
+          </button>
+          <button data-tab="content" type="button">
+            <span class="dash-nav__icon">📝</span> Website Content
+          </button>
+        </nav>
+
+      </aside>
+
+      <div class="dash__main">
+
+        <!-- OVERVIEW -->
+        <div class="dash-panel is-active" id="tab-overview">
+
+          <div class="dash-stats">
+            <div class="dstat">
+              <div class="dstat__icon">▶</div>
+              <div class="dstat__value" id="ovHistory">0</div>
+              <div class="dstat__label">Tracks Played</div>
+            </div>
+            <div class="dstat">
+              <div class="dstat__icon">❤</div>
+              <div class="dstat__value" id="ovFavorites">0</div>
+              <div class="dstat__label">Favorites</div>
+            </div>
+            <div class="dstat">
+              <div class="dstat__icon">🏷️</div>
+              <div class="dstat__value" id="ovCategories">0</div>
+              <div class="dstat__label">Categories</div>
+            </div>
+            <div class="dstat">
+              <div class="dstat__icon">🖼️</div>
+              <div class="dstat__value" id="ovMedia">0</div>
+              <div class="dstat__label">Media Files</div>
+            </div>
+          </div>
+
+          <div class="dash-cols">
+
+            <div class="dpanel glass">
+              <div class="dpanel__head">
+                <h3>Monthly Streams</h3>
+                <span>Last 12 months</span>
+              </div>
+              <div class="chart">
+                <div class="chart__bar" style="--h:38%" data-label="JAN"></div>
+                <div class="chart__bar" style="--h:52%" data-label="FEB"></div>
+                <div class="chart__bar" style="--h:45%" data-label="MAR"></div>
+                <div class="chart__bar" style="--h:68%" data-label="APR"></div>
+                <div class="chart__bar" style="--h:60%" data-label="MAY"></div>
+                <div class="chart__bar" style="--h:78%" data-label="JUN"></div>
+                <div class="chart__bar" style="--h:72%" data-label="JUL"></div>
+                <div class="chart__bar" style="--h:88%" data-label="AUG"></div>
+                <div class="chart__bar" style="--h:65%" data-label="SEP"></div>
+                <div class="chart__bar" style="--h:80%" data-label="OCT"></div>
+                <div class="chart__bar" style="--h:92%" data-label="NOV"></div>
+                <div class="chart__bar" style="--h:100%" data-label="DEC"></div>
+              </div>
+            </div>
+
+            <div class="dpanel glass">
+              <div class="dpanel__head">
+                <h3>Top Tracks</h3>
+                <span>Recently played</span>
+              </div>
+              <ul class="top-tracks" id="ovTopTracks"></ul>
+            </div>
+
+          </div>
+
+          <div class="dpanel glass">
+            <div class="dpanel__head">
+              <h3>Recent Activity</h3>
+              <span>Live</span>
+            </div>
+            <ul class="activity" id="ovActivity"></ul>
+          </div>
+
+        </div>
+
+        <!-- HISTORY -->
+        <div class="dash-panel" id="tab-history">
+          <div class="dpanel glass">
+
+            <div class="dpanel__head">
+              <h3>Recently Played</h3>
+              <button class="btn btn--danger" id="clearHistoryBtn" type="button">Clear History</button>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table class="dtable">
+                <thead>
+                  <tr>
+                    <th>Cover</th>
+                    <th>Title</th>
+                    <th>Album</th>
+                    <th>Duration</th>
+                    <th>Played</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <div class="dash-panel" id="tab-categories">
+          <div class="dpanel glass">
+
+            <div class="dpanel__head">
+              <h3>Music Categories</h3>
+              <button class="btn btn--primary" id="addCategoryBtn" type="button">＋ Add Category</button>
+            </div>
+
+            <div class="cat-list" id="catList"></div>
+
+          </div>
+        </div>
+
+        <!-- MEDIA -->
+        <div class="dash-panel" id="tab-media">
+          <div class="dpanel glass">
+
+            <div class="dpanel__head">
+              <h3>Media Library</h3>
+              <span id="mediaCount">0 files</span>
+            </div>
+
+            <div class="dropzone" id="dropzone">
+              <div class="dropzone__icon">⬆️</div>
+              <b>Upload covers &amp; images</b>
+              <span>Click or drag &amp; drop images here (JPG, PNG, WEBP · max 3MB each)</span>
+              <input id="mediaInput" type="file" accept="image/*" multiple hidden />
+            </div>
+
+            <div class="media-grid" id="mediaGrid"></div>
+
+          </div>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="dash-panel" id="tab-content">
+          <div class="dpanel glass">
+
+            <div class="dpanel__head">
+              <h3>Website Content</h3>
+              <span>Changes apply instantly</span>
+            </div>
+
+            <form class="content-form" id="contentForm">
+
+              <div class="form-grid">
+
+                <div class="field">
+                  <label for="cTitle1">Hero headline — line 1</label>
+                  <input id="cTitle1" />
+                </div>
+                <div class="field">
+                  <label for="cTitle2">Hero headline — line 2</label>
+                  <input id="cTitle2" />
+                </div>
+
+                <div class="field form-grid__full">
+                  <label for="cTagline">Tagline</label>
+                  <input id="cTagline" />
+                </div>
+
+                <div class="field form-grid__full">
+                  <label for="cDesc">Hero description</label>
+                  <textarea id="cDesc" rows="3"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="cStat1Val">Stat 1 value</label>
+                  <input id="cStat1Val" />
+                </div>
+                <div class="field">
+                  <label for="cStat1Label">Stat 1 label</label>
+                  <input id="cStat1Label" />
+                </div>
+
+                <div class="field">
+                  <label for="cStat2Val">Stat 2 value</label>
+                  <input id="cStat2Val" />
+                </div>
+                <div class="field">
+                  <label for="cStat2Label">Stat 2 label</label>
+                  <input id="cStat2Label" />
+                </div>
+
+                <div class="field">
+                  <label for="cStat3Val">Stat 3 value</label>
+                  <input id="cStat3Val" />
+                </div>
+                <div class="field">
+                  <label for="cStat3Label">Stat 3 label</label>
+                  <input id="cStat3Label" />
+                </div>
+
+                <div class="field form-grid__full">
+                  <label for="cAbout">About story (separate paragraphs with a blank line)</label>
+                  <textarea id="cAbout" rows="5"></textarea>
+                </div>
+
+                <div class="field">
+                  <label for="cCeoName">CEO name</label>
+                  <input id="cCeoName" />
+                </div>
+                <div class="field">
+                  <label for="cCeoRole">CEO role</label>
+                  <input id="cCeoRole" />
+                </div>
+
+                <div class="field form-grid__full">
+                  <label for="cCeoQuote">CEO quote</label>
+                  <input id="cCeoQuote" />
+                </div>
+
+              </div>
+
+              <div class="content-actions">
+                <button class="btn btn--primary" type="submit">Save Changes</button>
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="footer">
+  <div class="container">
+
+    <div class="footer__grid">
+
+      <div class="footer__about">
+        <a class="brand" href="#home">
+          <span class="brand__mark">▶</span>
+          <span class="brand__text">OUDIO <em>MACK</em></span>
+        </a>
+        <p>A premium music platform for artists and listeners. Stream, discover and enjoy — powered by Deezer.</p>
+      </div>
+
+      <div>
+        <h5>Explore</h5>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#dashboard">Dashboard</a></li>
+          <li><a href="#moods">Browse by Mood</a></li>
+          <li><a href="#music">Featured Tracks</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">Our Story</a></li>
+          <li><a href="#about">Founder: INNOCENT</a></li>
+          <li><a href="#about">Music for a better mood</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> OUDIO MACK. All rights reserved.</span>
+      <span class="footer__api">Music data by <b>Deezer API</b> · CEO: <em id="footerCeo">INNOCENT</em></span>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ============================================================
+     FIXED PLAYER BAR
+     ============================================================ -->
+<div class="player" id="player">
+  <div class="container player__inner">
+
+    <div class="player__now">
+      <div class="player__cover img-wrap" id="playerCover">
+        <div style="width:100%;height:100%;display:grid;place-items:center;color:var(--muted-2);font-size:.9rem;">♪</div>
+      </div>
+      <div class="player__meta">
+        <b id="playerTitle">Nothing playing</b>
+        <span id="playerArtist">Tap a track to start</span>
+      </div>
+    </div>
+
+    <div class="player__center">
+      <div class="player__controls">
+        <button class="ctrl ctrl--sm" id="shuffleBtn" aria-label="Shuffle" title="Shuffle">🔀</button>
+        <button class="ctrl" id="prevBtn" aria-label="Previous track">⏮</button>
+        <button class="ctrl ctrl--play" id="playBtn" aria-label="Play or pause">▶</button>
+        <button class="ctrl" id="nextBtn" aria-label="Next track">⏭</button>
+        <button class="ctrl ctrl--sm" id="repeatBtn" aria-label="Repeat" title="Repeat">🔁</button>
+      </div>
+
+      <div class="player__progress">
+        <span id="currentTime">0:00</span>
+        <div class="bar" id="progressBar">
+          <div class="bar__fill" id="progressFill"></div>
+        </div>
+        <span id="totalTime">0:00</span>
+      </div>
+    </div>
+
+    <div class="player__right">
+      <button class="ctrl ctrl--sm" id="likeBtn" aria-label="Like current track" title="Like">🤍</button>
+      <button class="ctrl ctrl--sm" id="muteBtn" aria-label="Mute" title="Mute">🔊</button>
+      <div class="volume-bar" id="volumeBar">
+        <div class="volume-bar__fill" id="volumeFill"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- Category modal -->
+<div class="modal" id="categoryModal" aria-hidden="true">
+  <div class="modal__card glass" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+    <div class="modal__head">
+      <h3 id="categoryModalTitle">Add Category</h3>
+      <button class="modal__close" data-close-modal type="button" aria-label="Close">✕</button>
+    </div>
+
+    <form id="categoryForm">
+      <input type="hidden" id="cfId" />
+
+      <div class="field" style="margin-bottom:16px;">
+        <label for="cfName">Category name *</label>
+        <input id="cfName" required />
+      </div>
+
+      <div class="field">
+        <label>Accent colour</label>
+        <div class="swatches" id="cfSwatches"></div>
+      </div>
+
+      <div class="modal__actions">
+        <button type="button" class="btn btn--outline" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn--primary">Save Category</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Confirm modal -->
+<div class="modal" id="confirmModal" aria-hidden="true">
+  <div class="modal__card modal__card--sm glass" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal__head">
+      <h3 id="confirmTitle">Delete?</h3>
+    </div>
+    <p class="confirm-text" id="confirmText"></p>
+    <div class="modal__actions">
+      <button type="button" class="btn btn--outline" data-close-modal>Cancel</button>
+      <button type="button" class="btn btn--danger" id="confirmOk">Delete</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Toasts -->
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+
+<script>
+/* ============================================================
+   OUDIO MACK — APP SCRIPT
+   Deezer API integration via JSONP (no backend required)
+   ============================================================ */
+
+/* ---------- 1. HELPERS ---------- */
+const $  = (id) => document.getElementById(id);
+const escapeHTML = (str) => String(str ?? '')
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+
+const formatTime = (sec) => {
+  sec = Number(sec) || 0;
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return m + ':' + String(s).padStart(2, '0');
+};
+const formatPlays = (n) => Number(n || 0).toLocaleString();
+
+function debounce(fn, ms){
+  let t;
+  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); };
+}
+
+const DEFAULT_COVER = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=400&q=60';
+
+let uidCounter = 1;
+const uid = () => 'id' + (uidCounter++) + '-' + Date.now().toString(36);
+
+/* ---------- 2. STORAGE ---------- */
+const STORE = {
+  history:   'oudio_history_v1',
+  favorites: 'oudio_favorites_v1',
+  searches:  'oudio_searches_v1',
+  volume:    'oudio_volume_v1',
+  content:   'oudio_content_v1',
+  categories:'oudio_categories_v1',
+  media:     'oudio_media_v1'
+};
+
+function loadJSON(key, fallback){
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch { return fallback; }
+}
+function saveJSON(key, value){
+  try { localStorage.setItem(key, JSON.stringify(value)); } catch {}
+}
+
+/* ---------- 3. DEEZER API VIA JSONP ---------- */
+let jsonpId = 0;
+
+function deezerJSONP(path, params = {}){
+  return new Promise((resolve, reject) => {
+    const callbackName = '__deezer_cb_' + (++jsonpId) + '_' + Date.now().toString(36);
+    const timeoutMs = 15000;
+    let script;
+
+    const cleanup = () => {
+      try { delete window[callbackName]; } catch {}
+      if (script && script.parentNode) script.parentNode.removeChild(script);
+      clearTimeout(timer);
+    };
+
+    window[callbackName] = (data) => {
+      cleanup();
+      if (data && data.error) {
+        reject(new Error(data.error.message || 'Deezer API error'));
+      } else {
+        resolve(data);
+      }
+    };
+
+    const query = new URLSearchParams({
+      ...params,
+      output: 'jsonp',
+      callback: callbackName
+    });
+
+    script = document.createElement('script');
+    script.src = 'https://api.deezer.com' + path + '?' + query.toString();
+    script.async = true;
+
+    const timer = setTimeout(() => {
+      cleanup();
+      reject(new Error('Request timed out'));
+    }, timeoutMs);
+
+    script.onerror = () => {
+      cleanup();
+      reject(new Error('Network error — could not reach Deezer'));
+    };
+
+    document.head.appendChild(script);
+  });
+}
+
+async function fetchChart(limit = 24){
+  const data = await deezerJSONP('/chart/0/tracks', { limit });
+  return (data && data.data) || [];
+}
+
+async function fetchSearch(query, limit = 50){
+  const data = await deezerJSONP('/search/track', { q: query, limit });
+  return (data && data.data) || [];
+}
+
+/* Normalise a Deezer track object */
+function normalizeTrack(t){
+  if (!t) return null;
+  const album = t.album || {};
+  return {
+    id: t.id,
+    title: t.title || 'Unknown Title',
+    artist: (t.artist && t.artist.name) || 'Unknown Artist',
+    artistId: t.artist && t.artist.id,
+    album: album.title || 'Unknown Album',
+    cover: album.cover_big || album.cover_medium || album.cover || DEFAULT_COVER,
+    coverSmall: album.cover_small || album.cover_medium || DEFAULT_COVER,
+    duration: Number(t.duration) || 0,
+    preview: t.preview || '',
+    link: t.link || ''
+  };
+}
+
+/* ---------- 4. STATE ---------- */
+let displayedTracks = [];    // normalised tracks currently shown in the gallery
+let queue = [];              // playback order (copy of displayedTracks at play time)
+let queueIndex = 0;
+let currentTrack = null;
+let isPlaying = false;
+let shuffle = false;
+let repeat = 'off';          // 'off' | 'all' | 'one'
+let activeFilter = 'chart';  // 'chart' | 'search' | 'mood' | 'favorites' | 'category'
+let activeMood = null;
+let activeCategory = null;
+let searchQuery = '';
+let history = loadJSON(STORE.history, []);
+let favorites = loadJSON(STORE.favorites, []);
+let recentSearches = loadJSON(STORE.searches, []);
+let volume = parseFloat(loadJSON(STORE.volume, 0.7)) || 0.7;
+let searchToken = 0;
+
+/* ---------- 5. DOM SHORTCUTS ---------- */
+const musicGrid = $('musicGrid');
+const moodsGrid = $('moodsGrid');
+const searchChips = $('searchChips');
+const searchInput = $('searchInput');
+const searchForm = $('searchForm');
+const searchClear = $('searchClear');
+const searchSuggestions = $('searchSuggestions');
+
+/* ---------- 6. AUDIO PLAYER ---------- */
+const audio = new Audio();
+audio.preload = 'metadata';
+audio.volume = volume;
+
+const playBtn = $('playBtn');
+const prevBtn = $('prevBtn');
+const nextBtn = $('nextBtn');
+const shuffleBtn = $('shuffleBtn');
+const repeatBtn = $('repeatBtn');
+const likeBtn = $('likeBtn');
+const muteBtn = $('muteBtn');
+const progressBar = $('progressBar');
+const progressFill = $('progressFill');
+const currentTimeEl = $('currentTime');
+const totalTimeEl = $('totalTime');
+const volumeBar = $('volumeBar');
+const volumeFill = $('volumeFill');
+
+let isMuted = false;
+
+audio.addEventListener('loadedmetadata', () => {
+  totalTimeEl.textContent = formatTime(audio.duration);
+});
+
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration || isNaN(audio.duration)) return;
+  const pct = (audio.currentTime / audio.duration) * 100;
+  progressFill.style.width = pct + '%';
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+});
+
+audio.addEventListener('play', () => {
+  isPlaying = true;
+  playBtn.textContent = '⏸';
+  playBtn.setAttribute('aria-label', 'Pause');
+  playBtn.classList.remove('is-loading');
+  markActiveCard();
+  updateMiniNow();
+});
+
+audio.addEventListener('pause', () => {
+  isPlaying = false;
+  playBtn.textContent = '▶';
+  playBtn.setAttribute('aria-label', 'Play');
+  markActiveCard();
+});
+
+audio.addEventListener('ended', () => {
+  if (repeat === 'one') {
+    audio.currentTime = 0;
+    audio.play().catch(() => {});
+    return;
+  }
+  nextTrack();
+});
+
+audio.addEventListener('error', () => {
+  playBtn.classList.remove('is-loading');
+  if (currentTrack) {
+    showToast('Preview unavailable for this track.', 'warn');
+  }
+});
+
+/* ---------- 7. RENDER GALLERY ---------- */
+function renderSkeletons(count = 8){
+  musicGrid.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'skeleton-card';
+    el.innerHTML = `
+      <div class="skeleton-card__media"></div>
+      <div class="skeleton-card__body">
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line skeleton-line--short"></div>
+        <div class="skeleton-line skeleton-line--tiny"></div>
+      </div>`;
+    musicGrid.appendChild(el);
+  }
+}
+
+function renderEmpty(title, message){
+  musicGrid.innerHTML = `
+    <div class="empty-state">
+      <b>${escapeHTML(title)}</b>
+      ${escapeHTML(message)}
+    </div>`;
+}
+
+function renderError(message, retryFn){
+  musicGrid.innerHTML = `
+    <div class="empty-state">
+      <b>Something went wrong</b>
+      ${escapeHTML(message)}
+      <div style="margin-top:16px;">
+        <button class="btn btn--primary" id="retryBtn" type="button">Try Again</button>
+      </div>
+    </div>`;
+  if (retryFn) {
+    const btn = $('retryBtn');
+    if (btn) btn.addEventListener('click', retryFn);
+  }
+}
+
+function trackIsFavorite(track){
+  return favorites.some(f => f.id === track.id);
+}
+
+function renderTracks(list){
+  displayedTracks = list;
+  queue = list.slice();
+  musicGrid.innerHTML = '';
+
+  if (!list.length){
+    renderEmpty('No tracks found', 'Try another search, mood or category.');
+    return;
+  }
+
+  list.forEach((track, i) => {
+    const card = document.createElement('article');
+    card.className = 'music-card';
+    card.dataset.index = i;
+
+    const liked = trackIsFavorite(track);
+
+    card.innerHTML = `
+      <div class="music-card__media">
+        <div class="img-wrap">
+          <img src="${escapeHTML(track.cover)}" alt="${escapeHTML(track.title)} by ${escapeHTML(track.artist)}"
+               loading="lazy" onerror="this.style.display='none'" />
+        </div>
+        <button class="music-card__like ${liked ? 'is-liked' : ''}" aria-label="Like ${escapeHTML(track.title)}" title="Like">${liked ? '❤' : '♡'}</button>
+        <span class="music-card__play">
+          <span class="play-icon">▶</span>
+          <span class="eq eq--sm"><span></span><span></span><span></span><span></span></span>
+        </span>
+      </div>
+      <div class="music-card__body">
+        <h4 class="music-card__title">${escapeHTML(track.title)}</h4>
+        <span class="music-card__artist">${escapeHTML(track.artist)}</span>
+        <div class="music-card__meta">
+          <span class="badge">${escapeHTML(track.album)}</span>
+          <span class="music-card__dur">${formatTime(track.duration)}</span>
+        </div>
+      </div>`;
+
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.music-card__like')) return;
+      playTrackFromQueue(i);
+    });
+
+    const likeEl = card.querySelector('.music-card__like');
+    likeEl.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleFavorite(track);
+      likeEl.classList.toggle('is-liked', trackIsFavorite(track));
+      likeEl.textContent = trackIsFavorite(track) ? '❤' : '♡';
+    });
+
+    musicGrid.appendChild(card);
+  });
+
+  markActiveCard();
+}
+
+function markActiveCard(){
+  musicGrid.querySelectorAll('.music-card').forEach(card => {
+    const idx = Number(card.dataset.index);
+    const track = displayedTracks[idx];
+    const isCurrent = currentTrack && track && track.id === currentTrack.id;
+    card.classList.toggle('is-active', !!isCurrent);
+
+    const playEl = card.querySelector('.music-card__play');
+    if (playEl) {
+      const icon = playEl.querySelector('.play-icon');
+      if (isCurrent && isPlaying) {
+        playEl.classList.add('is-playing');
+        if (icon) icon.style.display = 'none';
+      } else {
+        playEl.classList.remove('is-playing');
+        if (icon) icon.style.display = '';
+      }
+    }
+  });
+}
+
+/* ---------- 8. PLAYBACK ---------- */
+function playTrackFromQueue(index){
+  if (index < 0 || index >= queue.length) return;
+  queueIndex = index;
+  loadTrack(queue[index], true);
+}
+
+function loadTrack(track, autoplay = true){
+  if (!track) return;
+
+  if (!track.preview) {
+    showToast('No preview available for this track.', 'warn');
+    return;
+  }
+
+  currentTrack = track;
+  audio.src = track.preview;
+  audio.load();
+  audio.volume = isMuted ? 0 : volume;
+
+  updatePlayerUI(track);
+  updateMiniNow();
+  updateLikeBtn();
+  addToHistory(track);
+  updateMediaSession(track);
+
+  if (autoplay) {
+    playBtn.classList.add('is-loading');
+    audio.play().then(() => {
+      playBtn.classList.remove('is-loading');
+    }).catch(() => {
+      playBtn.classList.remove('is-loading');
+      showToast('Tap play to start the preview.', 'warn');
+    });
+  }
+}
+
+function togglePlay(){
+  if (!currentTrack) {
+    if (displayedTracks.length) playTrackFromQueue(0);
+    return;
+  }
+  if (audio.paused) {
+    audio.play().catch(() => showToast('Cannot play preview.', 'warn'));
+  } else {
+    audio.pause();
+  }
+}
+
+function nextTrack(){
+  if (!queue.length) return;
+
+  if (shuffle) {
+    let next = queueIndex;
+    if (queue.length > 1) {
+      while (next === queueIndex) next = Math.floor(Math.random() * queue.length);
+    }
+    queueIndex = next;
+    loadTrack(queue[queueIndex], true);
+    return;
+  }
+
+  if (queueIndex >= queue.length - 1) {
+    if (repeat === 'all') {
+      queueIndex = 0;
+      loadTrack(queue[queueIndex], true);
+    } else {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  } else {
+    queueIndex++;
+    loadTrack(queue[queueIndex], true);
+  }
+}
+
+function prevTrack(){
+  if (!queue.length) return;
+  if (audio.currentTime > 3 && currentTrack) {
+    audio.currentTime = 0;
+    return;
+  }
+  if (shuffle) {
+    let prev = queueIndex;
+    if (queue.length > 1) {
+      while (prev === queueIndex) prev = Math.floor(Math.random() * queue.length);
+    }
+    queueIndex = prev;
+  } else {
+    queueIndex = (queueIndex - 1 + queue.length) % queue.length;
+  }
+  loadTrack(queue[queueIndex], true);
+}
+
+function updatePlayerUI(track){
+  const coverEl = $('playerCover');
+  if (coverEl) {
+    coverEl.innerHTML = `<img src="${escapeHTML(track.coverSmall)}" alt="" onerror="this.style.display='none'" />`;
+  }
+  $('playerTitle').textContent = track.title;
+  $('playerArtist').textContent = track.artist;
+  totalTimeEl.textContent = formatTime(track.duration);
+  currentTimeEl.textContent = '0:00';
+  progressFill.style.width = '0%';
+}
+
+function updateMiniNow(){
+  const coverEl = $('miniNowCover');
+  const titleEl = $('miniNowTitle');
+  const artistEl = $('miniNowArtist');
+  if (!currentTrack) return;
+  if (coverEl) {
+    coverEl.innerHTML = `<img src="${escapeHTML(currentTrack.coverSmall)}" alt="" onerror="this.style.display='none'" />`;
+  }
+  titleEl.textContent = currentTrack.title;
+  artistEl.textContent = currentTrack.artist + ' · ' + currentTrack.album;
+}
+
+/* Seek */
+progressBar.addEventListener('click', (e) => {
+  if (!audio.duration || isNaN(audio.duration)) return;
+  const rect = progressBar.getBoundingClientRect();
+  const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+  audio.currentTime = pct * audio.duration;
+});
+
+/* Volume */
+volumeBar.addEventListener('click', (e) => {
+  const rect = volumeBar.getBoundingClientRect();
+  const pct = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+  setVolume(pct);
+});
+
+function setVolume(v){
+  volume = Math.min(1, Math.max(0, v));
+  isMuted = volume === 0;
+  audio.volume = isMuted ? 0 : volume;
+  volumeFill.style.width = (volume * 100) + '%';
+  updateMuteBtn();
+  saveJSON(STORE.volume, volume);
+}
+
+muteBtn.addEventListener('click', () => {
+  isMuted = !isMuted;
+  audio.volume = isMuted ? 0 : volume;
+  updateMuteBtn();
+});
+
+function updateMuteBtn(){
+  muteBtn.textContent = isMuted || volume === 0 ? '🔇' : '🔊';
+}
+
+/* Shuffle */
+shuffleBtn.addEventListener('click', () => {
+  shuffle = !shuffle;
+  shuffleBtn.classList.toggle('ctrl--active', shuffle);
+  showToast(shuffle ? 'Shuffle on' : 'Shuffle off');
+});
+
+/* Repeat */
+repeatBtn.addEventListener('click', () => {
+  repeat = repeat === 'off' ? 'all' : repeat === 'all' ? 'one' : 'off';
+  repeatBtn.classList.toggle('ctrl--active', repeat !== 'off');
+  repeatBtn.textContent = repeat === 'one' ? '🔂' : '🔁';
+  showToast('Repeat: ' + (repeat === 'one' ? 'One' : repeat === 'all' ? 'All' : 'Off'));
+});
+
+/* Like current */
+likeBtn.addEventListener('click', () => {
+  if (!currentTrack) return;
+  toggleFavorite(currentTrack);
+  updateLikeBtn();
+  markActiveCard();
+});
+
+function updateLikeBtn(){
+  if (!currentTrack) return;
+  const liked = trackIsFavorite(currentTrack);
+  likeBtn.textContent = liked ? '❤' : '🤍';
+  likeBtn.classList.toggle('ctrl--active', liked);
+}
+
+/* ---------- 9. HISTORY & FAVORITES ---------- */
+function addToHistory(track){
+  history = history.filter(h => h.id !== track.id);
+  history.unshift({ ...track, playedAt: Date.now() });
+  history = history.slice(0, 60);
+  saveJSON(STORE.history, history);
+  updateDashboardStats();
+  renderHistoryTable();
+  renderOverviewTopTracks();
+}
+
+function toggleFavorite(track){
+  const exists = trackIsFavorite(track);
+  if (exists) {
+    favorites = favorites.filter(f => f.id !== track.id);
+    showToast('Removed from favorites');
+  } else {
+    favorites = [{ ...track, likedAt: Date.now() }, ...favorites].slice(0, 200);
+    showToast('Added to favorites ❤');
+  }
+  saveJSON(STORE.favorites, favorites);
+  updateDashboardStats();
+}
+
+/* ---------- 10. SEARCH ---------- */
+let suggestionTimer = null;
+
+function showSuggestions(){
+  const items = [];
+  const q = searchQuery.trim().toLowerCase();
+
+  if (q.length === 0) {
+    if (recentSearches.length) {
+      items.push('<div class="suggestion-label">Recent searches</div>');
+      recentSearches.slice(0, 6).forEach(term => {
+        items.push(`
+          <div class="suggestion-item" data-suggestion="${escapeHTML(term)}">
+            <div class="suggestion-item__icon">🕒</div>
+            <div class="suggestion-item__meta"><b>${escapeHTML(term)}</b><span>Search again</span></div>
+          </div>`);
+      });
+    }
+  }
+
+  const trending = ['Afrobeat', 'Amapiano', 'Pop hits', 'Hip-Hop', 'R&B', 'Gospel'];
+  if (q.length === 0) {
+    items.push('<div class="suggestion-label">Trending</div>');
+    trending.forEach(term => {
+      items.push(`
+        <div class="suggestion-item" data-suggestion="${escapeHTML(term)}">
+          <div class="suggestion-item__icon">🔥</div>
+          <div class="suggestion-item__meta"><b>${escapeHTML(term)}</b><span>Trending search</span></div>
+        </div>`);
+    });
+  }
+
+  if (q.length >= 2) {
+    items.push('<div class="suggestion-label">Live suggestions</div>');
+    items.push(`
+      <div class="suggestion-item" data-suggestion="${escapeHTML(searchQuery)}">
+        <div class="suggestion-item__icon">🔍</div>
+        <div class="suggestion-item__meta"><b>Search "${escapeHTML(searchQuery)}"</b><span>See all results</span></div>
+      </div>`);
+
+    clearTimeout(suggestionTimer);
+    suggestionTimer = setTimeout(async () => {
+      try {
+        const data = await fetchSearch(searchQuery, 5);
+        const list = (data || []).map(normalizeTrack).filter(Boolean);
+        if (!list.length) return;
+        if (document.activeElement !== searchInput && !searchSuggestions.classList.contains('is-open')) return;
+
+        const html = list.map(t => `
+          <div class="suggestion-item" data-suggestion="${escapeHTML(t.title + ' ' + t.artist)}">
+            <img src="${escapeHTML(t.coverSmall)}" alt="" onerror="this.style.display='none'" />
+            <div class="suggestion-item__meta">
+              <b>${escapeHTML(t.title)}</b>
+              <span>${escapeHTML(t.artist)}</span>
+            </div>
+          </div>`).join('');
+
+        searchSuggestions.innerHTML = items.join('') + html;
+      } catch {}
+    }, 350);
+  }
+
+  searchSuggestions.innerHTML = items.join('');
+  searchSuggestions.classList.add('is-open');
+}
+
+searchSuggestions.addEventListener('click', (e) => {
+  const item = e.target.closest('.suggestion-item');
+  if (!item) return;
+  const term = item.dataset.suggestion;
+  if (term) {
+    searchInput.value = term;
+    searchQuery = term;
+    searchClear.classList.add('is-visible');
+    searchSuggestions.classList.remove('is-open');
+    doSearch(term);
+  }
+});
+
+searchInput.addEventListener('focus', () => showSuggestions());
+
+searchInput.addEventListener('input', () => {
+  searchQuery = searchInput.value;
+  searchClear.classList.toggle('is-visible', searchQuery.length > 0);
+  showSuggestions();
+});
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.search-wrap')) {
+    searchSuggestions.classList.remove('is-open');
+  }
+});
+
+searchClear.addEventListener('click', () => {
+  searchInput.value = '';
+  searchQuery = '';
+  searchClear.classList.remove('is-visible');
+  searchSuggestions.classList.remove('is-open');
+  loadChart();
+});
+
+searchForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const q = searchInput.value.trim();
+  if (!q) return;
+  searchSuggestions.classList.remove('is-open');
+  doSearch(q);
+});
+
+async function doSearch(query){
+  searchQuery = query;
+  activeFilter = 'search';
+  activeMood = null;
+  activeCategory = null;
+  updateMoodActive();
+  renderChips();
+
+  // Save recent search
+  recentSearches = [query, ...recentSearches.filter(s => s !== query)].slice(0, 10);
+  saveJSON(STORE.searches, recentSearches);
+
+  searchForm.classList.add('is-loading');
+  showSearchTitle(query);
+  renderSkeletons(8);
+
+  const token = ++searchToken;
+  try {
+    const raw = await fetchSearch(query, 50);
+    if (token !== searchToken) return;
+    const list = raw.map(normalizeTrack).filter(t => t && t.preview);
+    renderTracks(list);
+    if (!list.length) showToast('No results for "' + query + '"', 'warn');
+  } catch (err) {
+    if (token !== searchToken) return;
+    renderError(err.message || 'Search failed', () => doSearch(query));
+  } finally {
+    if (token === searchToken) searchForm.classList.remove('is-loading');
+  }
+}
+
+function showSearchTitle(query){
+  $('musicTitle').innerHTML = 'Search: <span class="grad">' + escapeHTML(query) + '</span>';
+  $('musicSubtitle').textContent = 'Results from Deezer for "' + query + '". Click any card to play a preview.';
+}
+
+function showChartTitle(){
+  $('musicTitle').innerHTML = 'Trending <span class="grad">Sounds</span>';
+  $('musicSubtitle').textContent = 'Top tracks right now on Deezer. Click any card to play the 30-second preview.';
+}
+
+/* ---------- 11. CHART ---------- */
+async function loadChart(){
+  activeFilter = 'chart';
+  activeMood = null;
+  activeCategory = null;
+  updateMoodActive();
+  renderChips();
+  showChartTitle();
+  renderSkeletons(8);
+
+  try {
+    const raw = await fetchChart(24);
+    const list = raw.map(normalizeTrack).filter(t => t && t.preview);
+    renderTracks(list);
+  } catch (err) {
+    renderError(err.message || 'Could not load chart', loadChart);
+  }
+}
+
+/* ---------- 12. CHIPS & MOODS ---------- */
+const DEFAULT_CATEGORIES = [
+  { id:'afrobeat', name:'Afrobeat', color:'#4D7CFF' },
+  { id:'amapiano', name:'Amapiano', color:'#8A6CFF' },
+  { id:'hiphop',  name:'Hip-Hop',  color:'#FF7A45' },
+  { id:'rnb',     name:'R&B',      color:'#38D39F' },
+  { id:'gospel',  name:'Gospel',   color:'#FFC14D' }
+];
+let CATEGORIES = loadJSON(STORE.categories, DEFAULT_CATEGORIES);
+
+function renderChips(){
+  const parts = [];
+
+  parts.push(`<button class="chip ${activeFilter === 'chart' ? 'is-active' : ''}" data-chip="chart" type="button">🔥 Trending</button>`);
+  parts.push(`<button class="chip ${activeFilter === 'favorites' ? 'is-active' : ''}" data-chip="favorites" type="button"><span class="chip__heart">❤</span> Favorites (${favorites.length})</button>`);
+
+  CATEGORIES.forEach(c => {
+    const active = activeFilter === 'category' && activeCategory === c.name;
+    parts.push(`<button class="chip ${active ? 'is-active' : ''}" data-chip="category" data-value="${escapeHTML(c.name)}" type="button">${escapeHTML(c.name)}</button>`);
+  });
+
+  searchChips.innerHTML = parts.join('');
+}
+
+searchChips.addEventListener('click', (e) => {
+  const chip = e.target.closest('.chip');
+  if (!chip) return;
+
+  const type = chip.dataset.chip;
+  if (type === 'chart') {
+    loadChart();
+    return;
+  }
+  if (type === 'favorites') {
+    showFavorites();
+    return;
+  }
+  if (type === 'category') {
+    const name = chip.dataset.value;
+    activeFilter = 'category';
+    activeCategory = name;
+    activeMood = null;
+    updateMoodActive();
+    renderChips();
+    doCategorySearch(name);
+  }
+});
+
+async function doCategorySearch(name){
+  searchForm.classList.add('is-loading');
+  $('musicTitle').innerHTML = '<span class="grad">' + escapeHTML(name) + '</span> Mix';
+  $('musicSubtitle').textContent = 'Tracks in the "' + name + '" category on Deezer.';
+  renderSkeletons(8);
+
+  const token = ++searchToken;
+  try {
+    const raw = await fetchSearch(name, 50);
+    if (token !== searchToken) return;
+    const list = raw.map(normalizeTrack).filter(t => t && t.preview);
+    renderTracks(list);
+  } catch (err) {
+    if (token !== searchToken) return;
+    renderError(err.message || 'Search failed', () => doCategorySearch(name));
+  } finally {
+    if (token === searchToken) searchForm.classList.remove('is-loading');
+  }
+}
+
+function showFavorites(){
+  activeFilter = 'favorites';
+  activeMood = null;
+  activeCategory = null;
+  updateMoodActive();
+  renderChips();
+
+  $('musicTitle').innerHTML = 'Your <span class="grad">Favorites</span>';
+  $('musicSubtitle').textContent = favorites.length
+    ? 'Tracks you have liked. Click any card to play.'
+    : 'No favorites yet — tap the heart on any track.';
+
+  if (!favorites.length) {
+    renderEmpty('No favorites yet', 'Tap the ♡ on any track to save it here.');
+    return;
+  }
+
+  renderTracks(favorites.map(f => ({ ...f })));
+  const gridTop = $('music').getBoundingClientRect().top + window.scrollY - 86;
+  window.scrollTo({ top: gridTop, behavior: 'smooth' });
+}
+
+/* Moods */
+const MOOD_QUERIES = {
+  chill: 'chillout chill vibes',
+  energy: 'dance party workout',
+  focus: 'study focus instrumental',
+  night: 'late night drive'
+};
+
+moodsGrid.addEventListener('click', (e) => {
+  const card = e.target.closest('.mood-card');
+  if (!card) return;
+
+  const mood = card.dataset.mood;
+  if (activeMood === mood) {
+    activeMood = null;
+    updateMoodActive();
+    loadChart();
+    return;
+  }
+
+  activeMood = mood;
+  activeFilter = 'mood';
+  activeCategory = null;
+  updateMoodActive();
+  renderChips();
+
+  doMoodSearch(mood);
+
+  const target = $('music');
+  if (target) {
+    const offset = target.getBoundingClientRect().top + window.scrollY - 86;
+    window.scrollTo({ top: offset, behavior: 'smooth' });
+  }
+});
+
+async function doMoodSearch(mood){
+  const query = MOOD_QUERIES[mood] || mood;
+  $('musicTitle').innerHTML = '<span class="grad">' + escapeHTML(mood.charAt(0).toUpperCase() + mood.slice(1)) + '</span> Vibes';
+  $('musicSubtitle').textContent = 'Matching tracks for "' + mood + '".';
+  renderSkeletons(8);
+
+  const token = ++searchToken;
+  try {
+    const raw = await fetchSearch(query, 40);
+    if (token !== searchToken) return;
+    const list = raw.map(normalizeTrack).filter(t => t && t.preview);
+    renderTracks(list);
+  } catch (err) {
+    if (token !== searchToken) return;
+    renderError(err.message || 'Search failed', () => doMoodSearch(mood));
+  }
+}
+
+function updateMoodActive(){
+  moodsGrid.querySelectorAll('.mood-card').forEach(card => {
+    card.classList.toggle('is-active', card.dataset.mood === activeMood);
+  });
+}
+
+/* ---------- 13. MEDIA SESSION API ---------- */
+function updateMediaSession(track){
+  if (!('mediaSession' in navigator)) return;
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: track.title,
+      artist: track.artist,
+      album: track.album,
+      artwork: [
+        { src: track.cover, sizes: '512x512', type: 'image/jpeg' },
+        { src: track.coverSmall, sizes: '128x128', type: 'image/jpeg' }
+      ]
+    });
+
+    navigator.mediaSession.setActionHandler('play', () => togglePlay());
+    navigator.mediaSession.setActionHandler('pause', () => togglePlay());
+    navigator.mediaSession.setActionHandler('previoustrack', () => prevTrack());
+    navigator.mediaSession.setActionHandler('nexttrack', () => nextTrack());
+    navigator.mediaSession.setActionHandler('seekto', (d) => {
+      if (d.seekTime != null) audio.currentTime = d.seekTime;
+    });
+  } catch {}
+}
+
+/* ---------- 14. KEYBOARD SHORTCUTS ---------- */
+document.addEventListener('keydown', (e) => {
+  if (e.target.matches('input, textarea, select, [contenteditable]')) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+  switch (e.key) {
+    case ' ':
+      e.preventDefault();
+      togglePlay();
+      break;
+    case 'ArrowRight':
+      if (audio.duration) audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+      break;
+    case 'ArrowLeft':
+      if (audio.duration) audio.currentTime = Math.max(0, audio.currentTime - 5);
+      break;
+    case 'ArrowUp':
+      e.preventDefault();
+      setVolume(volume + 0.1);
+      break;
+    case 'ArrowDown':
+      e.preventDefault();
+      setVolume(volume - 0.1);
+      break;
+    case 'm': case 'M':
+      isMuted = !isMuted;
+      audio.volume = isMuted ? 0 : volume;
+      updateMuteBtn();
+      break;
+    case 'n': case 'N':
+      nextTrack();
+      break;
+    case 'p': case 'P':
+      prevTrack();
+      break;
+  }
+});
+
+/* ---------- 15. PLAYER BUTTONS ---------- */
+playBtn.addEventListener('click', togglePlay);
+prevBtn.addEventListener('click', prevTrack);
+nextBtn.addEventListener('click', nextTrack);
+
+/* ---------- 16. DASHBOARD ---------- */
+const dashNav = $('dashNav');
+const dashTabs = document.querySelectorAll('.dash-panel');
+
+dashNav.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-tab]');
+  if (!btn) return;
+  const tab = btn.dataset.tab;
+
+  dashNav.querySelectorAll('button').forEach(b => b.classList.toggle('is-active', b === btn));
+  dashTabs.forEach(p => p.classList.toggle('is-active', p.id === 'tab-' + tab));
+});
+
+function updateDashboardStats(){
+  $('ovHistory').textContent = history.length;
+  $('ovFavorites').textContent = favorites.length;
+  $('ovCategories').textContent = CATEGORIES.length;
+  $('ovMedia').textContent = MEDIA.length;
+}
+
+function renderOverviewTopTracks(){
+  const el = $('ovTopTracks');
+  if (!el) return;
+  const top = history.slice(0, 5);
+  if (!top.length) {
+    el.innerHTML = '<li style="color:var(--muted-2);font-size:.86rem;padding:14px 0;">No tracks played yet.</li>';
+    return;
+  }
+  el.innerHTML = top.map((t, i) => `
+    <li>
+      <span class="rank">${i + 1}</span>
+      <div class="thumb"><img src="${escapeHTML(t.coverSmall || t.cover)}" alt="" onerror="this.style.display='none'" /></div>
+      <div class="meta">
+        <b>${escapeHTML(t.title)}</b>
+        <span>${escapeHTML(t.artist)}</span>
+      </div>
+    </li>`).join('');
+}
+
+function renderHistoryTable(){
+  const tbody = $('historyTableBody');
+  if (!tbody) return;
+  if (!history.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="table-empty">No listening history yet. Play a track to start.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = history.slice(0, 60).map(t => {
+    const ago = timeAgo(t.playedAt);
+    return `
+      <tr>
+        <td><div class="thumb"><img src="${escapeHTML(t.coverSmall || t.cover)}" alt="" onerror="this.style.display='none'" /></div></td>
+        <td class="title-cell"><b>${escapeHTML(t.title)}</b><span>${escapeHTML(t.artist)}</span></td>
+        <td style="font-size:.86rem;color:var(--muted);">${escapeHTML(t.album)}</td>
+        <td style="font-size:.84rem;color:var(--muted);">${formatTime(t.duration)}</td>
+        <td style="font-size:.82rem;color:var(--muted-2);">${ago}</td>
+        <td>
+          <div class="row-actions">
+            <button class="icon-btn" data-history-play="${t.id}" title="Play">▶</button>
+            <button class="icon-btn icon-btn--danger" data-history-remove="${t.id}" title="Remove">✕</button>
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+$('historyTableBody').addEventListener('click', (e) => {
+  const playBtn = e.target.closest('[data-history-play]');
+  if (playBtn) {
+    const id = Number(playBtn.dataset.historyPlay);
+    const track = history.find(h => h.id === id);
+    if (track) {
+      queue = history.slice();
+      queueIndex = queue.findIndex(t => t.id === id);
+      loadTrack(track, true);
+    }
+    return;
+  }
+  const removeBtn = e.target.closest('[data-history-remove]');
+  if (removeBtn) {
+    const id = Number(removeBtn.dataset.historyRemove);
+    history = history.filter(h => h.id !== id);
+    saveJSON(STORE.history, history);
+    updateDashboardStats();
+    renderHistoryTable();
+    renderOverviewTopTracks();
+  }
+});
+
+$('clearHistoryBtn').addEventListener('click', () => {
+  if (!history.length) { showToast('History is already empty'); return; }
+  openConfirm('Clear History?', 'This will remove all recently played tracks from your history.', () => {
+    history = [];
+    saveJSON(STORE.history, history);
+    updateDashboardStats();
+    renderHistoryTable();
+    renderOverviewTopTracks();
+    showToast('History cleared', 'ok');
+  });
+});
+
+function timeAgo(ts){
+  const diff = Date.now() - ts;
+  const mins = Math.floor(diff / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + 'm ago';
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return hrs + 'h ago';
+  const days = Math.floor(hrs / 24);
+  return days + 'd ago';
+}
+
+/* ---------- 17. CATEGORIES ---------- */
+const SWATCHES = ['#4D7CFF','#8A6CFF','#FF7A45','#38D39F','#FFC14D','#7A9BFF','#FF2A45','#C4122F'];
+let selectedCategoryColor = SWATCHES[0];
+
+function renderCategories(){
+  const el = $('catList');
+  if (!el) return;
+  if (!CATEGORIES.length) {
+    el.innerHTML = '<div class="table-empty">No categories yet. Click "Add Category" to create one.</div>';
+    return;
+  }
+  el.innerHTML = CATEGORIES.map(c => `
+    <div class="cat-row">
+      <span class="cat-row__dot" style="background:${c.color};color:${c.color};"></span>
+      <span class="cat-row__name">${escapeHTML(c.name)}</span>
+      <span class="cat-row__count">${favorites.filter(f => f.title).length} saved</span>
+      <div class="row-actions">
+        <button class="icon-btn" data-cat-edit="${c.id}" title="Edit">✎</button>
+        <button class="icon-btn icon-btn--danger" data-cat-del="${c.id}" title="Delete">✕</button>
+      </div>
+    </div>`).join('');
+}
+
+$('catList').addEventListener('click', (e) => {
+  const editBtn = e.target.closest('[data-cat-edit]');
+  if (editBtn) {
+    const c = CATEGORIES.find(x => x.id === editBtn.dataset.catEdit);
+    if (!c) return;
+    openCategoryModal(c);
+    return;
+  }
+  const delBtn = e.target.closest('[data-cat-del]');
+  if (delBtn) {
+    const c = CATEGORIES.find(x => x.id === delBtn.dataset.catDel);
+    if (!c) return;
+    openConfirm('Delete category?', 'Remove "' + c.name + '" from the list?', () => {
+      CATEGORIES = CATEGORIES.filter(x => x.id !== c.id);
+      saveJSON(STORE.categories, CATEGORIES);
+      renderCategories();
+      renderChips();
+      updateDashboardStats();
+      showToast('Category deleted', 'ok');
+    });
+  }
+});
+
+$('addCategoryBtn').addEventListener('click', () => openCategoryModal(null));
+
+function openCategoryModal(cat){
+  $('categoryModalTitle').textContent = cat ? 'Edit Category' : 'Add Category';
+  $('cfId').value = cat ? cat.id : '';
+  $('cfName').value = cat ? cat.name : '';
+  selectedCategoryColor = cat ? cat.color : SWATCHES[0];
+
+  const sw = $('cfSwatches');
+  sw.innerHTML = SWATCHES.map(c => `
+    <button type="button" class="swatch ${c === selectedCategoryColor ? 'is-selected' : ''}"
+            style="background:${c};" data-color="${c}" aria-label="Colour ${c}"></button>
+  `).join('');
+
+  sw.querySelectorAll('.swatch').forEach(el => {
+    el.addEventListener('click', () => {
+      selectedCategoryColor = el.dataset.color;
+      sw.querySelectorAll('.swatch').forEach(s => s.classList.toggle('is-selected', s === el));
+    });
+  });
+
+  openModal('categoryModal');
+}
+
+$('categoryForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const id = $('cfId').value;
+  const name = $('cfName').value.trim();
+  if (!name) return;
+
+  if (id) {
+    const c = CATEGORIES.find(x => x.id === id);
+    if (c) { c.name = name; c.color = selectedCategoryColor; }
+  } else {
+    CATEGORIES.push({ id: uid(), name, color: selectedCategoryColor });
+  }
+  saveJSON(STORE.categories, CATEGORIES);
+  renderCategories();
+  renderChips();
+  updateDashboardStats();
+  closeModal('categoryModal');
+  showToast('Category saved', 'ok');
+});
+
+/* ---------- 18. MEDIA LIBRARY ---------- */
+let MEDIA = loadJSON(STORE.media, [
+  { id:uid(), name:'studio-mic.jpg', src:'https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=700&q=80' },
+  { id:uid(), name:'dj-console.jpg', src:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=80' },
+  { id:uid(), name:'headphones.jpg', src:'https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=700&q=80' },
+  { id:uid(), name:'speakers.jpg', src:'https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=700&q=80' }
+]);
+
+function renderMedia(){
+  const grid = $('mediaGrid');
+  if (!grid) return;
+  $('mediaCount').textContent = MEDIA.length + ' file' + (MEDIA.length === 1 ? '' : 's');
+
+  if (!MEDIA.length) {
+    grid.innerHTML = '<div class="media-empty">No media yet. Drop images above to add them.</div>';
+    return;
+  }
+
+  grid.innerHTML = MEDIA.map(m => `
+    <div class="media-item">
+      <img src="${escapeHTML(m.src)}" alt="${escapeHTML(m.name)}" onerror="this.style.display='none'" />
+      <span class="media-item__name">${escapeHTML(m.name)}</span>
+      <button class="media-item__del" data-media-del="${m.id}" aria-label="Delete">✕</button>
+    </div>`).join('');
+}
+
+$('mediaGrid').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-media-del]');
+  if (!btn) return;
+  const id = btn.dataset.mediaDel;
+  MEDIA = MEDIA.filter(m => m.id !== id);
+  saveJSON(STORE.media, MEDIA);
+  renderMedia();
+  updateDashboardStats();
+  showToast('Image removed');
+});
+
+const dropzone = $('dropzone');
+const mediaInput = $('mediaInput');
+
+dropzone.addEventListener('click', () => mediaInput.click());
+
+['dragenter','dragover'].forEach(ev => {
+  dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.add('is-drag'); });
+});
+['dragleave','drop'].forEach(ev => {
+  dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.classList.remove('is-drag'); });
+});
+dropzone.addEventListener('drop', (e) => {
+  const files = e.dataTransfer.files;
+  handleMediaFiles(files);
+});
+mediaInput.addEventListener('change', () => {
+  handleMediaFiles(mediaInput.files);
+  mediaInput.value = '';
+});
+
+function handleMediaFiles(files){
+  if (!files || !files.length) return;
+  Array.from(files).forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+    if (file.size > 3 * 1024 * 1024) {
+      showToast('"' + file.name + '" is too large (max 3MB)', 'warn');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      MEDIA.unshift({ id: uid(), name: file.name, src: reader.result });
+      saveJSON(STORE.media, MEDIA);
+      renderMedia();
+      updateDashboardStats();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- 19. WEBSITE CONTENT ---------- */
+const DEFAULT_CONTENT = {
+  title1:'Feel the beat.',
+  title2:'Own the sound',
+  tagline:'Music for a better mood',
+  desc:'OUDIO MACK is a modern music home for artists, producers and listeners. Search millions of tracks, stream 30-second previews and experience music in a clean, beautiful space built for the way you listen.',
+  stat1Val:'90M+', stat1Label:'TRACKS ON DEEZER',
+  stat2Val:'30s', stat2Label:'INSTANT PREVIEWS',
+  stat3Val:'4.9★', stat3Label:'USER RATING',
+  about:'OUDIO MACK was founded with one simple idea: music deserves a platform that respects both the creator and the listener. We pair beautiful design with a smooth listening experience so you can focus on what matters — the sound.\n\nFrom independent producers to established labels, thousands of artists use OUDIO MACK to share tracks and connect with a global audience. Our promise is simple: great music, beautifully presented.\n\nWe are proud to be a creator-first platform — transparent, fair and always evolving.',
+  ceoName:'INNOCENT',
+  ceoRole:'Founder & CEO',
+  ceoQuote:'“Great music deserves a great stage. OUDIO MACK is that stage.”'
+};
+
+let CONTENT = loadJSON(STORE.content, DEFAULT_CONTENT);
+
+function applyContent(){
+  $('heroTitle1').innerHTML = escapeHTML(CONTENT.title1).replace('beat', '<span class="grad">beat</span>');
+  // keep simple — replace the first word span safely
+  $('heroTitle1').innerHTML = CONTENT.title1.replace('beat', '<span class="grad">beat</span>');
+  $('heroTitle2').innerHTML = CONTENT.title2.replace(/\b(\w+)\b(?=.*)/, m => '<span class="grad">' + m + '</span>');
+  // simpler: just insert gradient around the whole line 2 text
+  $('heroTitle2').innerHTML = '<span class="grad">' + escapeHTML(CONTENT.title2) + '</span><span class="red-dot">.</span>';
+
+  $('heroTagline').textContent = CONTENT.tagline;
+  $('heroDesc').textContent = CONTENT.desc;
+  $('stat1Val').textContent = CONTENT.stat1Val;
+  $('stat1Label').textContent = CONTENT.stat1Label;
+  $('stat2Val').textContent = CONTENT.stat2Val;
+  $('stat2Label').textContent = CONTENT.stat2Label;
+  $('stat3Val').textContent = CONTENT.stat3Val;
+  $('stat3Label').textContent = CONTENT.stat3Label;
+
+  const about = $('aboutStory');
+  if (about) {
+    about.innerHTML = CONTENT.about.split(/\n\s*\n/).map(p => '<p>' + escapeHTML(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>') + '</p>').join('');
+  }
+
+  $('ceoName').textContent = CONTENT.ceoName;
+  $('ceoRole').textContent = CONTENT.ceoRole;
+  $('ceoQuote').textContent = CONTENT.ceoQuote;
+  $('ceoAvatar').textContent = (CONTENT.ceoName || 'I').charAt(0).toUpperCase();
+
+  $('footerCeo').textContent = CONTENT.ceoName;
+  $('dashAdminName').textContent = CONTENT.ceoName;
+  $('dashAvatar').textContent = (CONTENT.ceoName || 'I').charAt(0).toUpperCase();
+}
+
+function fillContentForm(){
+  $('cTitle1').value = CONTENT.title1;
+  $('cTitle2').value = CONTENT.title2;
+  $('cTagline').value = CONTENT.tagline;
+  $('cDesc').value = CONTENT.desc;
+  $('cStat1Val').value = CONTENT.stat1Val;
+  $('cStat1Label').value = CONTENT.stat1Label;
+  $('cStat2Val').value = CONTENT.stat2Val;
+  $('cStat2Label').value = CONTENT.stat2Label;
+  $('cStat3Val').value = CONTENT.stat3Val;
+  $('cStat3Label').value = CONTENT.stat3Label;
+  $('cAbout').value = CONTENT.about;
+  $('cCeoName').value = CONTENT.ceoName;
+  $('cCeoRole').value = CONTENT.ceoRole;
+  $('cCeoQuote').value = CONTENT.ceoQuote;
+}
+
+$('contentForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  CONTENT.title1 = $('cTitle1').value;
+  CONTENT.title2 = $('cTitle2').value;
+  CONTENT.tagline = $('cTagline').value;
+  CONTENT.desc = $('cDesc').value;
+  CONTENT.stat1Val = $('cStat1Val').value;
+  CONTENT.stat1Label = $('cStat1Label').value;
+  CONTENT.stat2Val = $('cStat2Val').value;
+  CONTENT.stat2Label = $('cStat2Label').value;
+  CONTENT.stat3Val = $('cStat3Val').value;
+  CONTENT.stat3Label = $('cStat3Label').value;
+  CONTENT.about = $('cAbout').value;
+  CONTENT.ceoName = $('cCeoName').value;
+  CONTENT.ceoRole = $('cCeoRole').value;
+  CONTENT.ceoQuote = $('cCeoQuote').value;
+
+  saveJSON(STORE.content, CONTENT);
+  applyContent();
+  showToast('Content saved', 'ok');
+});
+
+/* ---------- 20. MODALS & TOASTS ---------- */
+function openModal(id){
+  const el = $(id);
+  if (!el) return;
+  el.classList.add('is-open');
+  el.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(id){
+  const el = $(id);
+  if (!el) return;
+  el.classList.remove('is-open');
+  el.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('[data-close-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const modal = btn.closest('.modal');
+    if (modal) closeModal(modal.id);
+  });
+});
+
+document.querySelectorAll('.modal').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal(modal.id);
+  });
+});
+
+let confirmCallback = null;
+
+function openConfirm(title, text, cb){
+  $('confirmTitle').textContent = title;
+  $('confirmText').textContent = text;
+  confirmCallback = cb;
+  openModal('confirmModal');
+}
+
+$('confirmOk').addEventListener('click', () => {
+  closeModal('confirmModal');
+  if (typeof confirmCallback === 'function') confirmCallback();
+  confirmCallback = null;
+});
+
+function showToast(message, type){
+  const wrap = $('toasts');
+  if (!wrap) return;
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' toast--' + type : '');
+  el.textContent = message;
+  wrap.appendChild(el);
+
+  setTimeout(() => {
+    el.classList.add('is-out');
+    setTimeout(() => el.remove(), 350);
+  }, 3200);
+}
+
+/* ---------- 21. SCROLL / NAV / REVEAL ---------- */
+$('year').textContent = new Date().getFullYear();
+
+const navEl = $('nav');
+const scrollProgress = $('scrollProgress');
+const toTop = $('toTop');
+
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('is-stuck', window.scrollY > 30);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+  scrollProgress.style.width = pct + '%';
+  toTop.classList.toggle('is-visible', window.scrollY > 500);
+}, { passive: true });
+
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* Mobile menu */
+const burger = $('burger');
+const navLinks = $('navLinks');
+
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('is-open');
+  burger.classList.toggle('is-open', open);
+  burger.setAttribute('aria-expanded', open);
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('is-open');
+    burger.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* Scroll reveal */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ---------- 22. INIT ---------- */
+function init(){
+  // Content
+  applyContent();
+  fillContentForm();
+
+  // Categories & media
+  renderCategories();
+  renderMedia();
+
+  // Chips & mood
+  renderChips();
+  updateMoodActive();
+
+  // Volume
+  setVolume(volume);
+  updateMuteBtn();
+
+  // Dashboard stats
+  updateDashboardStats();
+  renderHistoryTable();
+  renderOverviewTopTracks();
+
+  // Load chart
+  loadChart();
+}
+
+init();
+
+/* ---------- 23. ACTIVITY FEED (static demo) ---------- */
+(function renderActivity(){
+  const list = [
+    { text:'Listening history synced', time:'2m', type:'red' },
+    { text:'Favorites updated automatically', time:'1h', type:'blue' },
+    { text:'Deezer catalogue connected', time:'5h', type:'green' },
+    { text:'New category added', time:'1d', type:'' },
+    { text:'Media library updated', time:'2d', type:'blue' },
+    { text:'Website content saved', time:'3d', type:'green' }
+  ];
+  const el = $('ovActivity');
+  if (!el) return;
+  el.innerHTML = list.map(a => `
+    <li>
+      <span class="activity__dot ${a.type ? 'activity__dot--' + a.type : ''}"></span>
+      <span>${escapeHTML(a.text)}</span>
+      <time>${a.time}</time>
+    </li>`).join('');
+})();
+</script>
+
+</body>
+</html>
